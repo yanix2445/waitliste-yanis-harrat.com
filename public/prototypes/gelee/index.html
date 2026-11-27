@@ -3,277 +3,136 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Copie en cours · Portfolio v2 · Yanis HARRAT</title>
-  <meta name="description" content="La v2 du portfolio de Yanis HARRAT est en cours de copie. Laissez votre adresse : un seul e-mail, le jour de l'ouverture.">
-  <meta name="theme-color" content="#ff6a1f">
+  <title>La v2 prend forme · Liste d'attente · Yanis HARRAT</title>
+  <meta name="description" content="Le nouveau portfolio de Yanis HARRAT prend forme. Laissez votre adresse : un seul e-mail, le jour de l'ouverture.">
+  <meta name="theme-color" content="#f1efeb">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Copie en cours · Portfolio v2 · Yanis HARRAT">
+  <meta property="og:title" content="La v2 prend forme · Yanis HARRAT">
   <meta property="og:description" content="Un seul e-mail, le jour où la v2 ouvre.">
-  <meta property="og:image" content="/prototypes/assets/mascot-watch.png">
+  <meta property="og:image" content="/prototypes/assets/mascot-jelly.png">
   <link rel="icon" href="/prototypes/assets/logo-yh.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="preload" as="image" href="/prototypes/assets/mascot-watch.png">
-  <link rel="stylesheet" href="./os.css">
-  <script>
-    document.documentElement.classList.add("js");
-  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700;800&family=Funnel+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./studio.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="importmap">{ "imports": { "three": "/prototypes/vendor/three.module.js" } }</script>
   <script src="/prototypes/vendor/gsap.min.js" defer></script>
   <script src="/prototypes/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/prototypes/vendor/Draggable.min.js" defer></script>
+  <script src="/prototypes/vendor/SplitText.min.js" defer></script>
   <script src="/prototypes/shared/waitlist.js" defer></script>
-  <script src="./os.js" defer></script>
+  <script type="module" src="./studio.js"></script>
 </head>
 <body>
   <a class="skip" href="#email-hero">Aller à l'inscription</a>
 
-  <!-- Wallpaper: day above, dusk below; scrolling moves the desktop from one to the other. -->
-  <div class="wallpaper" aria-hidden="true">
-    <div class="wall wall-day"></div>
-    <div class="wall wall-dusk"></div>
-    <div class="wall-grain"></div>
+  <!-- The jelly lives behind the whole page and settles as the visitor scrolls. -->
+  <div class="stage" aria-hidden="true">
+    <canvas class="stage-canvas" data-stage></canvas>
+    <img class="stage-fallback" src="/prototypes/assets/mascot-jelly.png" alt="" width="800" height="732">
   </div>
 
-  <header class="menubar">
-    <div class="menubar-in">
-      <a class="menubar-brand" href="#bureau">
-        <img src="/prototypes/assets/logo-yh.png" alt="" width="22" height="22">
-        <span>Portfolio v2</span>
-      </a>
-      <nav class="menubar-menu" aria-label="Sections">
-        <a href="#lisez-moi">Lisez-moi</a>
-        <a href="#dossiers">Dossiers</a>
-        <a href="#courrier">Courrier</a>
-      </nav>
-      <div class="menubar-status">
-        <span class="status-copy"><span class="spin" aria-hidden="true"></span>Copie en cours</span>
-        <time class="clock" data-clock aria-label="Heure locale">--:--</time>
-      </div>
-    </div>
+  <header class="top">
+    <a class="brand" href="#haut">
+      <img src="/prototypes/assets/logo-yh.png" alt="" width="34" height="34">
+      <span>Yanis HARRAT</span>
+    </a>
+    <a class="top-link" href="https://yanis-harrat.com" target="_blank" rel="noopener">
+      <span class="top-link-long">La v1 est en ligne</span><span class="top-link-short" aria-hidden="true">La v1</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="sr-only">(nouvel onglet)</span>
+    </a>
   </header>
 
-  <main id="bureau">
-    <!-- 1. The desktop: one copy dialog, and the way to be told when it ends. -->
-    <section class="desk desk-hero" aria-labelledby="hero-title">
-      <p class="wall-word" aria-hidden="true">v2</p>
+  <main id="haut">
+    <!-- 1. What it is, and where to sign up. -->
+    <section class="scene scene-hero" data-scene="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="status"><span class="status-dot" aria-hidden="true"></span>Liste d'attente ouverte</p>
+        <h1 id="hero-title" class="hero-title" data-split>La v2 prend forme.</h1>
+        <p class="hero-lead">Le nouveau portfolio de Yanis HARRAT, technicien systèmes &amp; réseaux, arrive bientôt. Laissez votre adresse&nbsp;: un seul e-mail, le jour de l'ouverture.</p>
 
-      <div class="hero-grid">
-        <article class="window window-copy" data-window data-enter>
-          <header class="titlebar" data-handle>
-            <img class="titlebar-icon" src="/prototypes/assets/logo-yh.png" alt="" width="18" height="18">
-            <span class="titlebar-title">Copie de « Portfolio v2 »</span>
-          </header>
-
-          <div class="window-body copy-body">
-            <div class="copy-route" aria-hidden="true">
-              <span class="route-item">
-                <svg viewBox="0 0 40 32"><path d="M2 6a3 3 0 0 1 3-3h10l4 4h16a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#ffb066"/><path d="M2 11h36v16a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#ff7a2a"/></svg>
-                <span class="mono">~/Portfolio/v2</span>
-              </span>
-              <span class="route-arrow"><svg viewBox="0 0 48 12"><path d="M0 6h44m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="route-item">
-                <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#1b1611"/><path d="M2 16h28M16 2c5 4 5 24 0 28M16 2c-5 4-5 24 0 28" fill="none" stroke="#fbfaf7" stroke-width="1.4"/></svg>
-                <span class="mono">yanis-harrat.com</span>
-              </span>
-            </div>
-
-            <div class="progress" role="progressbar" aria-label="Préparation de la v2" aria-valuetext="En cours, date d'ouverture pas encore annoncée">
-              <span class="progress-fill"></span>
-            </div>
-            <p class="copy-meta mono"><span>Préparation des fichiers…</span><span>Temps restant : bientôt</span></p>
-
-            <h1 id="hero-title" class="hero-title">Mon portfolio passe en&nbsp;v2.</h1>
-            <p class="hero-lead">Technicien systèmes &amp; réseaux, je prépare la nouvelle version de mon portfolio. Laissez votre adresse&nbsp;: je vous écris une seule fois, le jour de l'ouverture.</p>
-
-            <form class="notify" data-waitlist id="inscription">
-              <label class="notify-label" for="email-hero">Me prévenir quand la copie est terminée</label>
-              <div class="notify-row">
-                <input id="email-hero" class="notify-input" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="prenom@domaine.fr" required>
-                <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <button class="btn" type="submit">
-                  <span class="btn-label">Me prévenir</span>
-                  <span class="btn-busy" aria-hidden="true"></span>
-                </button>
-              </div>
-              <div class="notify-feedback">
-                <svg class="fb-icon fb-icon-error" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5v5.5M10 13.6v.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                <svg class="fb-icon fb-icon-ok" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m6 10.2 2.7 2.7L14.2 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <p class="notify-msg" data-waitlist-message aria-live="polite"></p>
-              </div>
-              <p class="notify-note">Un seul e-mail, le jour de l'ouverture. Désinscription en un clic.</p>
-            </form>
-          </div>
-
-          <img class="pet pet-watch" src="/prototypes/assets/mascot-watch.png" alt="La mascotte YH regarde sa montre en attendant la fin de la copie" width="800" height="732" data-pet>
-        </article>
-
-        <nav class="icons" aria-label="Raccourcis du bureau">
-          <a class="icon" href="#lisez-moi">
-            <span class="icon-art icon-doc" aria-hidden="true"><svg viewBox="0 0 40 48"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fbfaf7"/><path d="M26 2v8a2 2 0 0 0 2 2h8" fill="#e8e2da"/><path d="M9 20h20M9 26h20M9 32h14" stroke="#b8ada1" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <span class="icon-label">Lisez-moi.txt</span>
-          </a>
-          <a class="icon" href="#dossiers">
-            <span class="icon-art" aria-hidden="true"><svg viewBox="0 0 48 40"><path d="M2 7a4 4 0 0 1 4-4h12l4 4h20a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#ffd2a1"/><path d="M2 13h44v20a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#fbfaf7"/></svg></span>
-            <span class="icon-label">Dossiers v2</span>
-          </a>
-          <a class="icon" href="#courrier">
-            <span class="icon-art" aria-hidden="true"><svg viewBox="0 0 48 36"><rect x="2" y="2" width="44" height="32" rx="5" fill="#fbfaf7"/><path d="m4 5 20 15L44 5" fill="none" stroke="#ff6a1f" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
-            <span class="icon-label">Courrier.eml</span>
-          </a>
-          <a class="icon" href="https://yanis-harrat.com" target="_blank" rel="noopener">
-            <span class="icon-art" aria-hidden="true"><img src="/prototypes/assets/logo-yh.png" alt="" width="44" height="44"><span class="alias-arrow"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="#1b1611" stroke-width="1.6" stroke-linecap="round"/></svg></span></span>
-            <span class="icon-label">v1 en ligne<span class="sr-only"> (nouvel onglet)</span></span>
-          </a>
-        </nav>
-      </div>
-    </section>
-
-    <!-- 2. Readme and folders: what is being prepared, without leaving the desktop. -->
-    <section class="desk desk-files" aria-label="Ce qui se prépare">
-      <article class="window window-readme" id="lisez-moi" data-window aria-labelledby="readme-title">
-        <header class="titlebar" data-handle>
-          <span class="titlebar-title">Lisez-moi.txt</span>
-          <span class="titlebar-meta mono">Modifié aujourd'hui</span>
-        </header>
-        <div class="window-body readme-body">
-          <h2 id="readme-title" class="readme-title">Pourquoi une liste d'attente&nbsp;?</h2>
-          <p>Parce que la v2 n'est pas prête, et que je préfère vous l'annoncer moi-même que vous la faire chercher.</p>
-          <p>Je suis technicien systèmes &amp; réseaux. Je cherche une alternance de deux ans à Paris dès septembre 2027, en BTS SIO SISR à l'AURLOM&nbsp;: trois jours en entreprise, deux jours à l'école.</p>
-          <ul class="readme-list">
-            <li><span class="mono">1</span> e-mail, le jour de l'ouverture.</li>
-            <li><span class="mono">0</span> newsletter, <span class="mono">0</span> relance.</li>
-            <li>Désinscription en un clic, adresse supprimée sur demande.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="window window-finder" id="dossiers" data-window aria-labelledby="finder-title">
-        <header class="titlebar" data-handle>
-          <span class="titlebar-title" id="finder-title">Portfolio v2</span>
-          <span class="titlebar-meta mono">3 dossiers</span>
-        </header>
-        <div class="window-body finder-body">
-          <div class="finder-list" role="radiogroup" aria-label="Dossiers en cours de copie">
-            <button class="finder-row" type="button" role="radio" aria-checked="true" data-folder="homelab">
-              <img src="/prototypes/assets/mascot-server.png" alt="" width="800" height="732">
-              <span class="finder-name">Homelab</span>
-              <span class="finder-kind mono">Proxmox · Docker</span>
-            </button>
-            <button class="finder-row" type="button" role="radio" aria-checked="false" data-folder="ad">
-              <img src="/prototypes/assets/mascot-network.png" alt="" width="800" height="732">
-              <span class="finder-name">Lab Active Directory</span>
-              <span class="finder-kind mono">Windows Server 2025</span>
-            </button>
-            <button class="finder-row" type="button" role="radio" aria-checked="false" data-folder="appkite">
-              <img src="/prototypes/assets/mascot-project.png" alt="" width="800" height="732">
-              <span class="finder-name">AppKite</span>
-              <span class="finder-kind mono">App macOS · Swift</span>
-            </button>
-          </div>
-
-          <div class="finder-preview" aria-live="polite">
-            <div class="preview" data-preview="homelab">
-              <img src="/prototypes/assets/mascot-server.png" alt="La mascotte YH assise sur un serveur rack" width="800" height="732" loading="lazy">
-              <h3>Homelab</h3>
-              <p>Un ancien PC devenu serveur Proxmox&nbsp;: pare-feu OPNsense, VLAN séparés et services auto-hébergés sous Docker.</p>
-            </div>
-            <div class="preview" data-preview="ad" hidden>
-              <img src="/prototypes/assets/mascot-network.png" alt="La mascotte YH branche des câbles réseau" width="800" height="732" loading="lazy">
-              <h3>Lab Active Directory</h3>
-              <p>Un domaine monté de A à Z sous Windows Server 2025&nbsp;: annuaire, stratégies de groupe et partages répliqués.</p>
-            </div>
-            <div class="preview" data-preview="appkite" hidden>
-              <img src="/prototypes/assets/mascot-project.png" alt="La mascotte YH ouvre un panneau d'application lumineux" width="800" height="732" loading="lazy">
-              <h3>AppKite</h3>
-              <p>Une app macOS de barre de menus, en Swift. L'historique du presse-papiers est terminé&nbsp;; trois autres outils suivent.</p>
-            </div>
-            <p class="preview-status mono"><span class="spin" aria-hidden="true"></span>Copié à l'ouverture de la v2</p>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- 3. The one email they will get: the whole promise, shown before they sign up. -->
-    <section class="desk desk-mail" aria-label="Le seul e-mail que vous recevrez">
-      <article class="window window-mail" id="courrier" data-window aria-labelledby="mail-title">
-        <header class="titlebar" data-handle>
-          <span class="titlebar-title">Courrier · brouillon programmé</span>
-          <span class="titlebar-meta mono">Envoi : jour de l'ouverture</span>
-        </header>
-        <div class="window-body mail-body">
-          <dl class="mail-head">
-            <div><dt>De</dt><dd><img src="/prototypes/assets/avatar.jpg" alt="" width="28" height="28" loading="lazy"> Yanis HARRAT</dd></div>
-            <div><dt>À</dt><dd>vous, si vous êtes sur la liste</dd></div>
-            <div><dt>Objet</dt><dd><strong>La v2 de mon portfolio est en ligne</strong></dd></div>
-          </dl>
-          <div class="mail-content">
-            <h2 id="mail-title" class="mail-title">Le seul e-mail que vous recevrez.</h2>
-            <p>Bonjour,</p>
-            <p>La v2 de mon portfolio est en ligne. Vous êtes parmi les premiers à le savoir, comme promis.</p>
-            <p class="mail-cta"><span>Découvrir la v2</span></p>
-            <p>Merci d'avoir attendu,<br>Yanis</p>
-            <p class="mail-foot mono">Se désinscrire en un clic</p>
-          </div>
-          <img class="pet pet-mail" src="/prototypes/assets/mascot-mail.png" alt="" width="800" height="732" loading="lazy">
-        </div>
-      </article>
-    </section>
-
-    <!-- 4. Night falls on the desktop: the last call, as a system notification. -->
-    <section class="desk desk-end" aria-labelledby="end-title">
-      <div class="notification" data-notification>
-        <div class="notification-app">
-          <img src="/prototypes/assets/logo-yh.png" alt="" width="24" height="24">
-          <span>Portfolio v2</span>
-          <span class="mono">maintenant</span>
-        </div>
-        <h2 id="end-title" class="end-title">La copie se termine bientôt.</h2>
-        <p class="end-lead">Recevez la notification le jour de l'ouverture.</p>
-
-        <form class="notify notify-end" data-waitlist>
-          <label class="notify-label" for="email-end">Votre adresse e-mail</label>
-          <div class="notify-row">
-            <input id="email-end" class="notify-input" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="prenom@domaine.fr" required>
+        <form class="capsule" data-waitlist id="inscription">
+          <label class="capsule-label" for="email-hero">Votre adresse e-mail</label>
+          <div class="capsule-row">
+            <input id="email-hero" class="capsule-input" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="prenom@domaine.fr" required>
             <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button class="btn" type="submit">
-              <span class="btn-label">Me prévenir</span>
+            <button class="capsule-btn" type="submit">
+              <span class="btn-label">Rejoindre la liste</span>
               <span class="btn-busy" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="notify-feedback">
-            <svg class="fb-icon fb-icon-error" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5v5.5M10 13.6v.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <svg class="fb-icon fb-icon-ok" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m6 10.2 2.7 2.7L14.2 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <p class="notify-msg" data-waitlist-message aria-live="polite"></p>
+          <div class="capsule-feedback">
+            <img class="success-mascot" src="/prototypes/assets/mascot-sent.png" alt="" width="800" height="732">
+            <p class="capsule-msg" data-waitlist-message aria-live="polite"></p>
           </div>
         </form>
-        <img class="pet pet-sent" src="/prototypes/assets/mascot-sent.png" alt="" width="800" height="732" loading="lazy">
+        <p class="hero-note">Pas de newsletter. Désinscription en un clic.</p>
       </div>
+    </section>
 
-      <footer class="dock-foot">
-        <nav class="dock" aria-label="Liens">
-          <a class="dock-item" href="https://www.linkedin.com/in/yanis-harrat/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (nouvel onglet)</span></a>
-          <a class="dock-item" href="https://github.com/yanix2445" target="_blank" rel="noopener">GitHub<span class="sr-only"> (nouvel onglet)</span></a>
-          <a class="dock-item" href="mailto:yanis@yanis-harrat.com">yanis@yanis-harrat.com</a>
-          <a class="dock-item" href="https://yanis-harrat.com" target="_blank" rel="noopener">v1 en ligne<span class="sr-only"> (nouvel onglet)</span></a>
-        </nav>
-        <p class="legal">Votre adresse sert uniquement à vous prévenir de l'ouverture de la v2. Elle est conservée chez Resend et supprimée sur simple demande.</p>
-      </footer>
+    <!-- 2. The promise, said big. -->
+    <section class="scene scene-promise" data-scene="promise" aria-labelledby="promise-title">
+      <h2 id="promise-title" class="sr-only">Ce que vous recevrez</h2>
+      <ul class="promise" role="list">
+        <li><span class="promise-big">Un seul e‑mail.</span></li>
+        <li><span class="promise-big">Le jour de l'ouverture.</span></li>
+        <li><span class="promise-big promise-quiet">Rien d'autre.</span></li>
+      </ul>
+      <p class="promise-detail">Votre adresse sert uniquement à vous prévenir de l'ouverture de la v2. Elle est conservée chez Resend et supprimée sur simple demande.</p>
+    </section>
+
+    <!-- 3. Who is shaping it, in one breath. -->
+    <section class="scene scene-maker" data-scene="maker" aria-labelledby="maker-title">
+      <div class="maker">
+        <img class="maker-photo" src="/prototypes/assets/portrait.jpg" alt="Portrait de Yanis HARRAT" width="1122" height="1402" loading="lazy">
+        <div class="maker-copy">
+          <h2 id="maker-title" class="maker-title">Façonnée par Yanis HARRAT.</h2>
+          <p>Technicien systèmes &amp; réseaux, je cherche une alternance de deux ans à Paris dès septembre 2027. La v2 rassemblera mon homelab Proxmox, mon lab Active Directory et AppKite, mon app macOS.</p>
+          <ul class="tags" role="list">
+            <li>Proxmox · Docker</li>
+            <li>Windows Server 2025</li>
+            <li>Swift · macOS</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. The jelly has settled: last call. -->
+    <section class="scene scene-end" data-scene="end" aria-labelledby="end-title">
+      <div class="end">
+        <h2 id="end-title" class="end-title">Soyez là quand elle sera prête.</h2>
+        <form class="capsule capsule-end" data-waitlist>
+          <label class="capsule-label" for="email-end">Votre adresse e-mail</label>
+          <div class="capsule-row">
+            <input id="email-end" class="capsule-input" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="prenom@domaine.fr" required>
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="capsule-btn" type="submit">
+              <span class="btn-label">Rejoindre la liste</span>
+              <span class="btn-busy" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="capsule-feedback">
+            <img class="success-mascot" src="/prototypes/assets/mascot-sent.png" alt="" width="800" height="732">
+            <p class="capsule-msg" data-waitlist-message aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
     </section>
   </main>
 
-  <!-- System notification shown once a signup is really confirmed by the server. -->
-  <div class="toast" data-toast hidden>
-    <img src="/prototypes/assets/mascot-sent.png" alt="" width="64" height="58">
-    <div>
-      <p class="toast-title">Notification programmée</p>
-      <p class="toast-text">Vous recevrez la v2 dès l'ouverture.</p>
-    </div>
-  </div>
+  <footer class="foot">
+    <p class="foot-name">© 2026 Yanis HARRAT</p>
+    <nav class="foot-links" aria-label="Liens">
+      <a href="https://www.linkedin.com/in/yanis-harrat/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (nouvel onglet)</span></a>
+      <a href="https://github.com/yanix2445" target="_blank" rel="noopener">GitHub<span class="sr-only"> (nouvel onglet)</span></a>
+      <a href="mailto:yanis@yanis-harrat.com">yanis@yanis-harrat.com</a>
+    </nav>
+  </footer>
 
-  <!-- Mobile dock: the signup is always one tap away. -->
-  <nav class="mobile-dock" aria-label="Accès rapide">
-    <a class="mobile-dock-cta" href="#email-hero">Me prévenir</a>
-  </nav>
+  <button class="motion-toggle" type="button" data-motion-toggle title="Mettre l'animation en pause">
+    <span class="motion-icon" aria-hidden="true"></span>
+    <span class="motion-label">Mettre l'animation en pause</span>
+  </button>
 </body>
 </html>
