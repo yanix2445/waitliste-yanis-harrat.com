@@ -1,7 +1,9 @@
 @import "tailwindcss" source("..");
 
+@custom-variant dark (&:is(.dark *));
+
 :root {
-  /* Palette */
+  /* Palette – Light */
   --paper: #fbf5ec;
   --paper-2: #f4e9da;
   --card: #fffcf7;
@@ -32,6 +34,25 @@
   --page-content-width: 1280px;
 }
 
+/* ── Dark mode palette ── */
+.dark {
+  --paper: #12100e;
+  --paper-2: #1c1916;
+  --card: #1e1a17;
+  --ink: #f5ecdf;
+  --ink-2: #bfab96;
+  --ink-3: #8e7c6c;
+  --carpet: #ff8a3d;
+  --carpet-hi: #ffaa6b;
+  --carpet-lo: #e35e0e;
+  --carpet-deep: #ff9d55;
+  --error: #f87171;
+  --error-bg: #2a1413;
+
+  --border: rgb(245 236 223 / 0.16);
+  --ring: var(--ink);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -57,6 +78,10 @@
   --color-error-bg: var(--error-bg);
   --color-night-ink: #fff8ee;
   --color-night-soft: #d4c5b3;
+
+  /* Dark-mode footer gets lighter tones since bg is already dark */
+  --color-dark-footer-bg: #0a0908;
+  --color-dark-footer-text: #f5ecdf;
 
   --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-caprasimo), "Cooper Black", Georgia, serif;
@@ -102,6 +127,10 @@
   }
   ::selection {
     @apply bg-carpet text-ink;
+  }
+  :is(.dark *) ::selection,
+  .dark ::selection {
+    @apply bg-carpet text-[#12100e];
   }
   :focus-visible {
     outline: 3px solid var(--ink);

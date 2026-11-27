@@ -4,7 +4,7 @@ import { CONTACT_LINKS, SITE_IDENTITY } from "@/brand/site-identity";
 
 export function InvitationFooter() {
   return (
-    <footer className="bg-ink pt-12 pb-10 text-[#f5ecdf] [&_:focus-visible]:outline-carpet">
+    <footer className="bg-ink pt-12 pb-10 text-[#f5ecdf] dark:bg-dark-footer-bg dark:text-dark-footer-text [&_:focus-visible]:outline-carpet">
       <div className="page-container grid items-center gap-5 lg:grid-cols-[auto_1fr_auto] lg:gap-10">
         <a
           href="#top"

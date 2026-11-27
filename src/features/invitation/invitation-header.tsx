@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import logo from "@/brand/yanis-logo.png";
 import { SITE_IDENTITY } from "@/brand/site-identity";
+import { ThemeToggle } from "@/components/theme-toggle";
 import styles from "./invitation.module.css";
 
 export function InvitationHeader() {
@@ -20,20 +21,23 @@ export function InvitationHeader() {
           />
           <span className="whitespace-nowrap">{SITE_IDENTITY.name}</span>
         </a>
-        <a
-          href={SITE_IDENTITY.v1}
-          className="group/v1 inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-border bg-card/70 px-[18px] text-[0.9375rem] font-semibold transition-[transform,background-color,border-color] duration-200 ease-out-strong hover:border-ink hover:bg-card motion-safe:active:scale-[0.97] max-[480px]:px-4"
-        >
-          {/* Phones show "La v1 ↗"; " est en ligne" stays in the accessible name. */}
-          <span className="whitespace-nowrap">
-            La v1<span className="max-[480px]:sr-only"> est en ligne</span>
-          </span>
-          <ArrowUpRight
-            aria-hidden="true"
-            strokeWidth={2}
-            className="size-4 transition-transform duration-200 ease-out-strong motion-safe:group-hover/v1:translate-x-0.5 motion-safe:group-hover/v1:-translate-y-0.5"
-          />
-        </a>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <a
+            href={SITE_IDENTITY.v1}
+            className="group/v1 inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-border bg-card/70 px-[18px] text-[0.9375rem] font-semibold transition-[transform,background-color,border-color] duration-200 ease-out-strong hover:border-ink hover:bg-card motion-safe:active:scale-[0.97] max-[480px]:px-4"
+          >
+            {/* Phones show "La v1 ↗"; " est en ligne" stays in the accessible name. */}
+            <span className="whitespace-nowrap">
+              La v1<span className="max-[480px]:sr-only"> est en ligne</span>
+            </span>
+            <ArrowUpRight
+              aria-hidden="true"
+              strokeWidth={2}
+              className="size-4 transition-transform duration-200 ease-out-strong motion-safe:group-hover/v1:translate-x-0.5 motion-safe:group-hover/v1:-translate-y-0.5"
+            />
+          </a>
+        </div>
       </div>
     </header>
   );
