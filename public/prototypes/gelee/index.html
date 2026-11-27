@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Liste d'attente · v2 · Yanis HARRAT</title>
+  <meta name="description" content="Rejoignez la liste d'attente de la v2 de Yanis HARRAT. Un seul e-mail, le jour exact de l'ouverture.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#06060a">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Liste d'attente · v2 · Yanis HARRAT">
+  <meta property="og:description" content="Un seul e-mail, le jour exact où la v2 ouvre.">
+  <meta property="og:image" content="/prototypes/assets/mascot-jelly-glow.png">
+  <link rel="icon" href="/prototypes/assets/logo-yh.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="preload" as="image" href="/prototypes/assets/mascot-jelly-glow.png">
+  <link rel="stylesheet" href="./gelee.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        d.classList.add("rm");
+      } else {
+        d.classList.add("intro-pending");
+        setTimeout(function () { d.classList.remove("intro-pending"); }, 2800);
+      }
+    })();
+  </script>
+  <script src="/prototypes/vendor/gsap.min.js" defer></script>
+  <script src="/prototypes/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/prototypes/vendor/SplitText.min.js" defer></script>
+  <script src="/prototypes/shared/waitlist.js" defer></script>
+  <script src="./atelier.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#email-hero">Aller à l'inscription</a>
+
+  <!-- Fond de particules ambiantes -->
+  <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top" aria-label="Yanis HARRAT — retour en haut">
+        <img src="/prototypes/assets/logo-yh.png" alt="" width="28" height="28">
+        <span class="brand-name">YH</span>
+      </a>
+
+      <div class="topbar-status" aria-label="État de la liste d'attente">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="mono">LISTE D'ATTENTE OUVERTE</span>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Liens">
+        <a class="topbar-link" href="https://yanis-harrat.com" target="_blank" rel="noopener">
+          v1 en ligne
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ÉCRAN 1 : HERO — L'ESSENTIEL EN UN REGARD -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div class="hero-content">
+          <div class="hero-badge mono" data-hero-item>
+            <span class="badge-dot" aria-hidden="true"></span>
+            V2 EN PRÉPARATION
+          </div>
+
+          <h1 id="hero-title" class="hero-title" data-split-hero>
+            La v2 arrive.<br>
+            Soyez le premier<br>
+            à le savoir.
+          </h1>
+
+          <p class="hero-desc" data-hero-item>
+            La prochaine version de l'espace de Yanis HARRAT est en cours. Laissez votre adresse e-mail : vous recevrez un seul message le jour de l'ouverture.
+          </p>
+
+          <form class="signup-form" data-waitlist id="inscription" data-hero-item>
+            <div class="field-shell">
+              <label class="sr-only" for="email-hero">Votre adresse e-mail</label>
+              <input
+                class="email-field"
+                id="email-hero"
+                type="email"
+                name="email"
+                autocomplete="email"
+                inputmode="email"
+                placeholder="prenom@domaine.fr"
+                spellcheck="false"
+                autocapitalize="off"
+                required
+              >
+              <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="submit-btn" type="submit">
+                <span class="btn-label">Rejoindre la liste</span>
+                <span class="btn-busy" aria-hidden="true"><span></span><span></span><span></span></span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+
+            <div class="form-feedback">
+              <img class="success-mascot" src="/prototypes/assets/mascot-sent.png" alt="" width="140" height="128">
+              <p class="form-msg" data-waitlist-message aria-live="polite"></p>
+            </div>
+
+            <ul class="trust-signals mono" role="list">
+              <li>01 E-MAIL UNIQUE</li>
+              <li>ZÉRO SPAM</li>
+              <li>DÉSINSCRIPTION EN 1 CLIC</li>
+            </ul>
+          </form>
+        </div>
+
+        <div class="hero-visual" data-hero-visual>
+          <div class="mascot-glow" aria-hidden="true"></div>
+          <img
+            class="hero-mascot"
+            src="/prototypes/assets/mascot-jelly-glow.png"
+            alt="Mascotte orange en gelée brillante représentant la v2"
+            width="1312"
+            height="1199"
+            fetchpriority="high"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 2 : TROIS GARANTIES -->
+    <section class="guarantees" aria-labelledby="guarantees-title">
+      <div class="wrap">
+        <div class="section-header" data-reveal>
+          <span class="mono section-label">01 — POURQUOI S'INSCRIRE</span>
+          <h2 id="guarantees-title" class="section-title">Ce que la liste vous garantit.</h2>
+        </div>
+
+        <div class="guarantee-grid">
+          <article class="guarantee" data-reveal>
+            <div class="guarantee-number mono">01</div>
+            <h3 class="guarantee-name">L'accès avant tout le monde</h3>
+            <p>Vous recevez le lien de la v2 dès la mise en ligne, avant la diffusion publique.</p>
+          </article>
+
+          <article class="guarantee" data-reveal>
+            <div class="guarantee-number mono">02</div>
+            <h3 class="guarantee-name">Un seul e-mail, au bon moment</h3>
+            <p>Pas de newsletter, pas de relances. L'e-mail part quand tout est prêt et testé.</p>
+          </article>
+
+          <article class="guarantee" data-reveal>
+            <div class="guarantee-number mono">03</div>
+            <h3 class="guarantee-name">Votre adresse reste entre nous</h3>
+            <p>Stockée sur Resend, utilisée une seule fois. Désinscription en un clic dans le message.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 3 : AVANCEMENT -->
+    <section class="progress-section" aria-labelledby="progress-title">
+      <div class="wrap progress-layout">
+        <div class="progress-info" data-reveal>
+          <span class="mono section-label">02 — OÙ EN EST-ON</span>
+          <h2 id="progress-title" class="section-title">Dernière ligne droite.</h2>
+          <p class="progress-desc">Chaque étape passe au vert dès qu'elle est terminée. Quand la dernière bascule, les inscrits reçoivent le signal.</p>
+        </div>
+
+        <div class="progress-track" data-reveal>
+          <ol class="steps" role="list">
+            <li class="step is-done">
+              <div class="step-indicator">
+                <span class="step-check" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+              <div class="step-body">
+                <strong>Direction visuelle et architecture</strong>
+                <span class="mono step-state">TERMINÉ</span>
+              </div>
+            </li>
+            <li class="step is-done">
+              <div class="step-indicator">
+                <span class="step-check" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+              <div class="step-body">
+                <strong>Liste d'attente et routage e-mail</strong>
+                <span class="mono step-state">TERMINÉ</span>
+              </div>
+            </li>
+            <li class="step is-active">
+              <div class="step-indicator">
+                <span class="step-pulse" aria-hidden="true"></span>
+              </div>
+              <div class="step-body">
+                <strong>Finitions, tests et accessibilité</strong>
+                <span class="mono step-state">EN COURS</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-indicator">
+                <span class="step-empty" aria-hidden="true"></span>
+              </div>
+              <div class="step-body">
+                <strong>Ouverture et envoi aux inscrits</strong>
+                <span class="mono step-state">BIENTÔT</span>
+              </div>
+            </li>
+          </ol>
+
+          <div class="progress-bar" aria-hidden="true">
+            <div class="progress-fill" style="--pct: 68%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 4 : CLÔTURE -->
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap closing-layout">
+        <div class="closing-visual" data-reveal>
+          <img src="/prototypes/assets/mascot-invite.png" alt="Mascotte orange invitant à rejoindre la liste" width="1312" height="1199" loading="lazy">
+        </div>
+        <div class="closing-content" data-reveal>
+          <span class="mono section-label">03 — REJOINDRE</span>
+          <h2 id="closing-title" class="section-title">Vous ne recevrez qu'un seul message.</h2>
+          <p class="closing-desc">Indiquez votre adresse pour être prévenu dès que la v2 passe en ligne.</p>
+
+          <form class="signup-form signup-form--closing" data-waitlist id="inscription-fin">
+            <div class="field-shell">
+              <label class="sr-only" for="email-fin">Votre adresse e-mail</label>
+              <input
+                class="email-field"
+                id="email-fin"
+                type="email"
+                name="email"
+                autocomplete="email"
+                inputmode="email"
+                placeholder="prenom@domaine.fr"
+                spellcheck="false"
+                autocapitalize="off"
+                required
+              >
+              <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="submit-btn" type="submit">
+                <span class="btn-label">Me prévenir</span>
+                <span class="btn-busy" aria-hidden="true"><span></span><span></span><span></span></span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+
+            <div class="form-feedback">
+              <img class="success-mascot" src="/prototypes/assets/mascot-sent.png" alt="" width="140" height="128">
+              <p class="form-msg" data-waitlist-message aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <p class="footer-brand">
+        <img src="/prototypes/assets/logo-yh.png" alt="" width="20" height="20" loading="lazy">
+        <span>Yanis HARRAT — Liste d'attente v2</span>
+      </p>
+      <ul class="footer-links" role="list">
+        <li><a href="mailto:yanis@yanis-harrat.com">yanis@yanis-harrat.com</a></li>
+        <li><a href="https://yanis-harrat.com" target="_blank" rel="noopener">La v1 en ligne</a></li>
+        <li><a href="https://www.linkedin.com/in/yanis-harrat/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/">Tous les prototypes</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module" src="./scene-3d.js"></script>
+</body>
+</html>
