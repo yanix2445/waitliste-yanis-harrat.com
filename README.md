@@ -1,6 +1,6 @@
 # Liste d’invités du portfolio v2
 
-Cette page présente les projets de Yanis HARRAT et recueille les adresses des personnes qui souhaitent recevoir l’e-mail d’ouverture. L’inscription ajoute l’adresse à un segment Resend. L’e-mail sera envoyé le jour de l’ouverture.
+Cette page présente les projets de Yanis HARRAT, relie le sous-domaine de pré-ouverture au portfolio principal [`yanis-harrat.com`](https://yanis-harrat.com) et recueille les adresses des personnes qui souhaitent recevoir l’e-mail d’ouverture de la v2. L’inscription ajoute l’adresse à un segment Resend. L’e-mail sera envoyé le jour de l’ouverture.
 
 ## Où modifier le code
 
@@ -13,58 +13,34 @@ Cette page présente les projets de Yanis HARRAT et recueille les adresses des p
 | Les réponses d’inscription et leurs textes | [`features/waitlist/signup-outcome.ts`](src/features/waitlist/signup-outcome.ts) |
 | Les URL de résultat d’inscription | [`features/waitlist/signup-result-paths.ts`](src/features/waitlist/signup-result-paths.ts) |
 | L’inscription côté serveur et l’intégration Resend | [`features/waitlist/server`](src/features/waitlist/server) |
-| Le nom, l’adresse de contact et les liens du portfolio | [`brand/site-identity.ts`](src/brand/site-identity.ts) |
+| Le nom, les liens vers `yanis-harrat.com` et les projets | [`brand/site-identity.ts`](src/brand/site-identity.ts) |
+| Les données structurées JSON-LD (Schema.org) | [`features/seo/waitlist-json-ld.tsx`](src/features/seo/waitlist-json-ld.tsx) |
+| Les métadonnées SEO, Open Graph, `robots.txt`, `sitemap.xml`, `llms.txt` | [`app/`](src/app) |
 | Les primitives shadcn/ui et les couleurs communes | [`components/ui`](src/components/ui), [`app/globals.css`](src/app/globals.css) |
 
-`src/app` contient les points d’entrée Next.js. La route `/` affiche la fonctionnalité `invitation`, qui place les deux formulaires de `waitlist` dans la page. La route `POST /api/waitlist` appelle le gestionnaire de `waitlist`. Sans JavaScript, ce gestionnaire redirige vers `/signup/[status]`, qui affiche le résultat de la même fonctionnalité. Les tests sont rangés avec `waitlist`.
-
-Pour la mise en page et les états, les composants utilisent Tailwind CSS. Les deux fichiers `*.module.css` portent les formes et les animations spécifiques au tapis et au ticket. Les primitives shadcn/ui reposent sur Base UI et sont configurées dans [`components.json`](components.json).
-
-## Fichiers à la racine
-
-- `package.json` liste les dépendances et les commandes. `pnpm-lock.yaml` fixe leurs versions et `pnpm-workspace.yaml` configure leur installation.
-- `next.config.ts` configure le raccourci vers le formulaire. `postcss.config.mjs` active Tailwind et `tsconfig.json` configure TypeScript.
-- `eslint.config.mjs` configure le lint, `vitest.config.mts` les tests et `AGENTS.md` les consignes de travail.
-- `node_modules` contient les dépendances installées et `.next` les fichiers générés par Next.js. Git ignore ces deux dossiers.
-
-## Lancer et vérifier
-
-Installez les dépendances avec `pnpm install --frozen-lockfile`. Lancez ensuite le serveur du projet avec Portly et ouvrez [localhost:3500](http://localhost:3500).
-
-```sh
-portly status
-portly start v2-waitlist-yanis-harrat/dev
-job_id="$(portly temp 'pnpm lint && pnpm test && pnpm build' --path "$PWD" --timeout 30m)"
-portly wait "$job_id"
-```
+`src/app` contient les points d’entrée Next.js. La route `/` affiche la fonctionnalité `invitation` accompagnée de son graphe JSON-LD (`WebSite`, `WebPage`, `Person`, `ItemList`). La route `POST /api/waitlist` appelle le gestionnaire de `waitlist`. Sans JavaScript, ce gestionnaire redirige vers `/signup/[status]`, qui affiche le résultat de la même fonctionnalité. Les tests sont rangés avec `waitlist`.
 
 ## URL du site
 
 | URL | Usage |
 | --- | --- |
-| `/` | Page d’invitation |
+| `/` | Page d’invitation (indexée, canonique) |
 | `/signup` | Raccourci vers le formulaire `/#signup` |
 | `POST /api/waitlist` | Inscription, via JavaScript ou envoi du formulaire HTML |
-| `/signup/confirmed` | Inscription confirmée |
-| `/signup/email-required` | Adresse manquante |
-| `/signup/invalid-email` | Adresse invalide |
-| `/signup/email-unsubscribed` | Adresse déjà désinscrite |
-| `/signup/too-many-attempts` | Trop de tentatives |
-| `/signup/unavailable` | Inscriptions indisponibles |
-| `/signup/request-rejected` | Demande refusée |
-| `/signup/confirmation-failed` | Inscription impossible à confirmer |
+| `/signup/confirmed` et `/signup/[status]` | Pages de résultat sans JavaScript (`noindex, follow`) |
+| `/robots.txt` | Règles d’exploration et référence au sitemap |
+| `/sitemap.xml` | Sitemap XML canonique avec image Open Graph |
+| `/manifest.webmanifest` | Manifeste Web App |
+| `/opengraph-image`, `/twitter-image` | Carte sociale 1200×630 générée à la compilation |
+| `/llms.txt`, `/llms-full.txt` | Contexte Markdown lisible par les moteurs et agents IA |
 | `/icon.png`, `/apple-icon.png` | Icônes du site |
 
 Les ancres de la page sont `#top`, `#signup`, `#email-hero`, `#projects`, `#how-it-works`, `#host`, `#join-waitlist` et `#email-door`.
 
-Les liens externes et l’adresse de contact sont définis dans [`site-identity.ts`](src/brand/site-identity.ts).
-
 ## Production
 
-La [page publique](https://v2-waitlist-yanis-harrat.vercel.app/) est déployée dans le [projet Vercel v2-waitlist-yanis-harrat](https://vercel.com/yanis-harrat/v2-waitlist-yanis-harrat). Les inscriptions de cette version sont enregistrées dans le segment Resend **Lancement Portfolio v2**.
+La page publique [`waitlist.yanis-harrat.com`](https://waitlist.yanis-harrat.com) est déployée dans le [projet Vercel v2-waitlist-yanis-harrat](https://vercel.com/yanis-harrat/v2-waitlist-yanis-harrat), relié au dépôt GitHub [`yanix2445/waitliste-yanis-harrat.com`](https://github.com/yanix2445/waitliste-yanis-harrat.com). Les inscriptions sont enregistrées dans le segment Resend **Lancement Portfolio v2**.
 
 ## Resend
 
 Renseignez `RESEND_API_KEY` et `RESEND_WAITLIST_SEGMENT_ID` comme indiqué dans [`.env.example`](.env.example). En local, utilisez `.env.local`. En production, configurez les deux variables dans l’environnement serveur de l’hébergeur. Sans elles, le formulaire indique que les inscriptions sont fermées.
-
-Le jour de l’ouverture, préparez l’envoi dans Resend avec le segment de la liste d’invités, un domaine expéditeur vérifié et un lien de désinscription. [Documentation des Broadcasts Resend](https://resend.com/docs/dashboard/broadcasts/introduction)

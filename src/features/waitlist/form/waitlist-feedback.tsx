@@ -1,4 +1,5 @@
 import type { Ref } from "react";
+import { PORTFOLIO_URLS, SITE_IDENTITY } from "@/brand/site-identity";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import type { OutcomeCopy } from "../signup-outcome";
 
@@ -43,7 +44,12 @@ export function WaitlistFeedback({ id, feedbackRef, state, message, email }: Wai
                 <b className="font-bold text-foreground">{email}</b> est sur la liste.{" "}
               </>
             )}
-            {message.detail}
+            {message.detail}{" "}
+            En attendant, découvrez mes projets sur{" "}
+            <a href={PORTFOLIO_URLS.home} className="underlined-link font-[650] text-foreground">
+              {SITE_IDENTITY.v1Label}
+            </a>
+            .
           </p>
         )}
       </div>

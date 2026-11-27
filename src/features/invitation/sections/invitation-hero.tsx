@@ -1,3 +1,4 @@
+import { PORTFOLIO_URLS, SITE_IDENTITY } from "@/brand/site-identity";
 import { WaitlistForm } from "@/features/waitlist/form/waitlist-form";
 import { HeroCarpetIllustration } from "./hero-carpet-illustration";
 import styles from "../invitation.module.css";
@@ -25,6 +26,13 @@ export function InvitationHero() {
           <div id="signup" className="mt-[clamp(20px,3vw,36px)]">
             <WaitlistForm id="form-hero" inputId="email-hero" />
           </div>
+          <p className={`${styles.introEntrance} mt-4 max-w-[34rem] text-[0.95rem] leading-normal text-ink-2`}>
+            Déjà curieux&nbsp;? La première version du portfolio reste ouverte sur{" "}
+            <a href={PORTFOLIO_URLS.home} className="underlined-link font-[650] text-ink">
+              {SITE_IDENTITY.v1Label}
+            </a>
+            .
+          </p>
         </div>
       </div>
 

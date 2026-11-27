@@ -1,9 +1,11 @@
 import Image from "next/image";
+import { PORTFOLIO_URLS, SITE_IDENTITY } from "@/brand/site-identity";
 import portrait from "../images/yanis-portrait.jpg";
-import { SITE_IDENTITY } from "@/brand/site-identity";
 import styles from "../invitation.module.css";
 
 const LINKS = [
+  { label: "Portfolio v1", href: PORTFOLIO_URLS.home },
+  { label: "CV (PDF)", href: PORTFOLIO_URLS.cv },
   { label: SITE_IDENTITY.email, href: `mailto:${SITE_IDENTITY.email}` },
   { label: "LinkedIn", href: SITE_IDENTITY.linkedin },
   { label: "GitHub", href: SITE_IDENTITY.github },
@@ -29,6 +31,17 @@ export function HostProfile() {
             Je m&apos;appelle {SITE_IDENTITY.name}, je suis technicien systèmes et réseaux. Je cherche une alternance de deux
             ans à Paris, dès septembre 2027, pour mon BTS SIO option SISR à l&apos;AURLOM&nbsp;: trois jours en
             entreprise, deux jours à l&apos;école.
+          </p>
+          <p className="text-[clamp(1rem,0.96rem+0.25vw,1.15rem)] leading-normal text-ink-2">
+            En attendant l&apos;ouverture de la v2, mon parcours, mes labs et ma{" "}
+            <a href={PORTFOLIO_URLS.veille} className="underlined-link font-[650] text-ink">
+              veille technologique
+            </a>{" "}
+            sont en ligne sur{" "}
+            <a href={PORTFOLIO_URLS.home} className="underlined-link font-[650] text-ink">
+              {SITE_IDENTITY.v1Label}
+            </a>
+            .
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-1">
             {LINKS.map((link) => (
