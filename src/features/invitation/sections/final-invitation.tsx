@@ -35,7 +35,7 @@ export function FinalInvitation() {
             .
           </p>
         </div>
-        <div className="relative after:absolute after:right-[8%] after:-bottom-[2%] after:left-[4%] after:-z-1 after:h-[12%] after:bg-[radial-gradient(closest-side,rgb(120_40_0/0.3),rgb(120_40_0/0))] max-lg:w-[min(92%,460px)] max-lg:justify-self-center lg:-mr-[2vw]">
+        <div className="relative after:pointer-events-none after:absolute after:right-[8%] after:-bottom-[2%] after:left-[4%] after:-z-1 after:h-[12%] after:bg-[radial-gradient(closest-side,var(--door-mascot-shadow),transparent)] max-lg:w-[min(92%,460px)] max-lg:justify-self-center lg:-mr-[2vw]">
           <AnimatedMascot
             src={mascotDoor}
             origin="60% 100%"

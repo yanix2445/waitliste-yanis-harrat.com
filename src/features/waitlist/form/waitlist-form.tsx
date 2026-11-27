@@ -20,7 +20,7 @@ export function WaitlistForm({ id, inputId, stub = "carpet", className }: Waitli
   const { phase, recordedEmail, onSubmit, onEdit } = useWaitlistForm();
   const feedbackId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
-  const feedbackRef = useRef<HTMLParagraphElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
 
   const status = phase.kind === "done" ? phase.status : null;
   const isSending = phase.kind === "sending";
@@ -49,18 +49,19 @@ export function WaitlistForm({ id, inputId, stub = "carpet", className }: Waitli
       data-state={state}
       className={cn(
         "group/waitlist relative max-w-[680px]",
-        "[filter:drop-shadow(0_22px_28px_rgb(120_55_10/0.14))_drop-shadow(0_2px_3px_rgb(30_21_16/0.08))]",
+        "[filter:var(--ticket-shadow)]",
         className,
       )}
     >
       <div className={cn(styles.card, "relative grid grid-cols-[var(--ticket-stub-width)_minmax(0,1fr)] overflow-hidden rounded-[var(--radius)] bg-card")}>
         <div
           aria-hidden="true"
+          data-stub-tone={stub}
           className={cn(
             styles.stub,
-            "relative grid place-items-center shadow-[inset_-1px_0_0_rgb(150_50_0/0.18)]",
-            stub === "ink" ? "bg-ink text-carpet" : "bg-carpet text-ink",
-            "group-data-[state=success]/waitlist:bg-ink group-data-[state=success]/waitlist:text-carpet",
+            "relative grid place-items-center [box-shadow:var(--stub-seam-shadow)]",
+            stub === "ink" ? "bg-stub-ink text-carpet" : "bg-carpet text-carpet-ink",
+            "group-data-[state=success]/waitlist:bg-stub-ink group-data-[state=success]/waitlist:text-carpet",
           )}
         >
           <span className="rotate-180 text-xs font-[750] tracking-[0.16em] whitespace-nowrap uppercase [font-stretch:78%] [writing-mode:vertical-rl]">

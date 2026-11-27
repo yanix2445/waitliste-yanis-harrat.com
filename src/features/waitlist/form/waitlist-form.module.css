@@ -3,11 +3,24 @@
   --ticket-stub-width: clamp(34px, 12vw, 52px);
   --ticket-notch: 10px;
   -webkit-mask:
-    radial-gradient(circle at var(--ticket-stub-width) 0, transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px)) top / 100% 51% no-repeat,
-    radial-gradient(circle at var(--ticket-stub-width) 100%, transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px)) bottom / 100% 51% no-repeat;
+    radial-gradient(circle at var(--ticket-stub-width) 0, transparent var(--ticket-notch), oklch(0 0 0) calc(var(--ticket-notch) + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--ticket-stub-width) 100%, transparent var(--ticket-notch), oklch(0 0 0) calc(var(--ticket-notch) + 0.5px)) bottom / 100% 51% no-repeat;
   mask:
-    radial-gradient(circle at var(--ticket-stub-width) 0, transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px)) top / 100% 51% no-repeat,
-    radial-gradient(circle at var(--ticket-stub-width) 100%, transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px)) bottom / 100% 51% no-repeat;
+    radial-gradient(circle at var(--ticket-stub-width) 0, transparent var(--ticket-notch), oklch(0 0 0) calc(var(--ticket-notch) + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--ticket-stub-width) 100%, transparent var(--ticket-notch), oklch(0 0 0) calc(var(--ticket-notch) + 0.5px)) bottom / 100% 51% no-repeat;
+
+  @media (forced-colors: active) {
+    border: 1.5px solid CanvasText;
+  }
+}
+.stub {
+  --perf-color: var(--stub-perf-dot);
+  &[data-stub-tone="ink"] {
+    --perf-color: var(--stub-perf-dot-on-dark);
+  }
+}
+form[data-state="success"] .stub {
+  --perf-color: var(--stub-perf-dot-on-dark);
 }
 .stub::after {
   /* perforation */
@@ -17,7 +30,7 @@
   top: 14px;
   bottom: 14px;
   width: 2px;
-  background: radial-gradient(circle, rgb(30 21 16 / 0.32) 1.1px, transparent 1.5px) 0 0 / 2px 8px repeat-y;
+  background: radial-gradient(circle, var(--perf-color) 1.1px, transparent 1.5px) 0 0 / 2px 8px repeat-y;
 }
 
 @media (prefers-reduced-motion: no-preference) {

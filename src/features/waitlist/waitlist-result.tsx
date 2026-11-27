@@ -12,8 +12,8 @@ export function WaitlistResult({ status }: { status: ServerStatus }) {
         <span
           className={
             recorded
-              ? "grid size-12 place-items-center rounded-full bg-carpet text-ink"
-              : "grid size-12 place-items-center rounded-full border-[1.5px] border-error/40 bg-error-bg text-error"
+              ? "grid size-12 place-items-center rounded-full bg-primary text-primary-foreground"
+              : "grid size-12 place-items-center rounded-full border-[1.5px] border-destructive/40 bg-error-bg text-destructive"
           }
         >
           {recorded ? <Check className="size-5" strokeWidth={2.5} aria-hidden="true" /> : <CircleAlert className="size-5" aria-hidden="true" />}

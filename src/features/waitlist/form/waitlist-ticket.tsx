@@ -19,7 +19,7 @@ export function WaitlistTicket({ email }: { email: string }) {
       </dl>
       <span className={cn(
         styles.stampEntrance,
-        "order-first w-fit -rotate-3 rounded-full border-[2.5px] border-carpet-deep bg-carpet/7 px-3.5 py-2 text-xs font-extrabold tracking-[0.16em] text-carpet-deep uppercase [font-stretch:75%]",
+        "order-first w-fit -rotate-3 rounded-full border-[2.5px] border-carpet-deep bg-primary/8 px-3.5 py-2 text-xs font-extrabold tracking-[0.16em] text-carpet-deep uppercase [font-stretch:75%]",
         "@min-[340px]:absolute @min-[340px]:top-0.5 @min-[340px]:right-0 @min-[340px]:-rotate-9",
       )}>
         Sur la liste

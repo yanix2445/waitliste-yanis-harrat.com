@@ -30,7 +30,7 @@ function Teaser({ title, text, tags, image, alt, className, figureClassName, ima
         <ul aria-label="Outils" className="mt-1 flex flex-wrap gap-2">
           {tags.map((tag) => (
             <li key={tag}>
-              <Badge className="h-auto rounded-full border-[1.5px] border-border bg-card px-3 py-[5px] text-sm leading-[1.3] font-semibold text-ink">{tag}</Badge>
+              <Badge variant="outline" className="h-auto rounded-full px-3 py-[5px] text-sm leading-[1.3] font-semibold">{tag}</Badge>
             </li>
           ))}
         </ul>
@@ -70,7 +70,7 @@ export function ProjectProgramme() {
             alt="La mascotte se tient derrière un bouclier."
             className="max-lg:order-4 max-lg:mt-14"
             figureClassName="lg:-mr-3.5 lg:w-[min(100%,430px)] lg:justify-self-end"
-            imageClassName="[mask-image:linear-gradient(#000_94.5%,transparent_100%)]"
+            imageClassName="[mask-image:linear-gradient(oklch(0_0_0)_94.5%,transparent_100%)]"
           />
         </div>
 

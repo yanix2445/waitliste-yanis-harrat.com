@@ -22,8 +22,10 @@
     left: 14%;
     right: 14%;
     bottom: var(--mascot-shadow-bottom, 1%);
-    height: 9%;
-    background: radial-gradient(closest-side, rgb(110 48 10 / 0.26), rgb(110 48 10 / 0));
+    height: 10%;
+    background:
+      radial-gradient(closest-side var(--in-oklab), var(--mascot-contact-glow), transparent 72%),
+      radial-gradient(closest-side var(--in-oklab), var(--mascot-contact-core), transparent);
     pointer-events: none;
   }
 }
@@ -39,19 +41,28 @@
   top: 80%;
   height: 20%;
   background:
-    radial-gradient(closest-side, rgb(120 50 10 / 0.3), rgb(120 50 10 / 0)) 0 60% / 64% 70% no-repeat,
-    radial-gradient(closest-side, rgb(90 40 10 / 0.28), rgb(90 40 10 / 0)) 96% 12% / 34% 50% no-repeat;
+    radial-gradient(closest-side var(--in-oklab), var(--hero-shadow-1), transparent) 0 60% / 64% 70% no-repeat,
+    radial-gradient(closest-side var(--in-oklab), var(--hero-shadow-2), transparent) 96% 12% / 34% 50% no-repeat;
 }
 
-/* The floor at the door, flooded orange by the carpet */
+/* The floor at the door, flooded by the carpet with warm doorway light */
 .doorFloor {
   background:
-    radial-gradient(60% 55% at 78% 58%, rgb(255 236 214 / 0.8), rgb(255 236 214 / 0) 70%),
-    linear-gradient(180deg, var(--carpet) 0%, #f96c15 100%);
+    radial-gradient(60% 55% at 78% 58% var(--in-oklab), var(--door-halo-core), var(--door-halo-fade) 70%),
+    linear-gradient(180deg var(--in-oklab), var(--door-bg-top) 0%, var(--door-bg-bottom) 100%);
+  box-shadow: inset 0 1px 0 0 var(--door-top-edge);
 }
+
 .doorRoll {
-  background: linear-gradient(180deg, #a9400a 0%, #ee6513 20%, #ffb27a 44%, #fc7219 62%, #a9400a 100%);
-  box-shadow: 0 16px 24px -12px rgb(110 42 6 / 0.5);
+  background: linear-gradient(
+    180deg var(--in-oklab),
+    oklch(0.51 0.15 41.775) 0%,
+    oklch(0.669 0.187 44.413) 20%,
+    oklch(0.825 0.115 56.384) 44%,
+    oklch(0.708 0.19 46.414) 62%,
+    oklch(0.51 0.15 41.775) 100%
+  );
+  box-shadow: var(--door-roll-shadow);
 }
 
 /* The page stays readable before React hydrates. These entrances never block the form. */

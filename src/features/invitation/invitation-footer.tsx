@@ -4,13 +4,13 @@ import { CONTACT_LINKS, SITE_IDENTITY } from "@/brand/site-identity";
 
 export function InvitationFooter() {
   return (
-    <footer className="bg-ink pt-12 pb-10 text-[#f5ecdf] dark:bg-dark-footer-bg dark:text-dark-footer-text [&_:focus-visible]:outline-carpet">
+    <footer className="border-t border-footer-border bg-footer-bg pt-12 pb-10 text-night-ink [&_:focus-visible]:outline-carpet">
       <div className="page-container grid items-center gap-5 lg:grid-cols-[auto_1fr_auto] lg:gap-10">
         <a
           href="#top"
           className="inline-flex min-h-12 items-center gap-3 text-[1.0625rem] font-bold tracking-[-0.01em] text-night-ink transition-transform duration-150 ease-out-strong motion-safe:active:scale-[0.97]"
         >
-          <Image src={logo} alt="" sizes="52px" className="size-13 drop-shadow-[0_4px_8px_rgb(180_69_10/0.25)]" />
+          <Image src={logo} alt="" sizes="52px" className="size-13 [filter:drop-shadow(var(--logo-glow))]" />
           <span className="whitespace-nowrap">{SITE_IDENTITY.name}</span>
         </a>
         <p className="max-w-[34rem] text-night-soft">

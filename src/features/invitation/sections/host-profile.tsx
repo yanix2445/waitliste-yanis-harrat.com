@@ -14,7 +14,7 @@ export function HostProfile() {
   return (
     <section id="host" aria-labelledby="host-title" className="pt-[clamp(24px,3vw,48px)] pb-[clamp(88px,9vw,136px)]">
       <div className="page-container grid items-center gap-8 max-lg:pr-[calc(var(--page-gutter)+var(--carpet-width)+18px)] lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-[clamp(40px,6vw,88px)] lg:pr-[calc(var(--page-gutter)+var(--carpet-width)+64px)]">
-        <div className="group relative aspect-[4/5] overflow-hidden rounded-[999px_999px_28px_28px] bg-paper-2 shadow-[0_30px_50px_-28px_rgb(80_36_8/0.45)] max-lg:w-[min(100%,300px)]">
+        <div className="group relative aspect-[4/5] overflow-hidden rounded-[999px_999px_28px_28px] bg-paper-2 outline-1 -outline-offset-1 outline-(--image-outline) [box-shadow:var(--portrait-shadow)] max-lg:w-[min(100%,300px)]">
           <Image
             src={portrait}
             alt="Portrait de Yanis HARRAT, souriant, en veste sombre."
