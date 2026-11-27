@@ -33,7 +33,9 @@
   const bandGrad = $("#bandGrad");
   const stage = $(".hero-stage", hero);
   const heroImg = $("img", stage);
-  const geo = { L0: 0, T0: 0, s: 1 };
+  // s stays 0 until the mascot has a layout width (zero-size viewport, hidden tab):
+  // drawBand() divides by it, so it draws nothing until then.
+  const geo = { L0: 0, T0: 0, s: 0 };
   const stageState = { p: 1 };
 
   // The carpet inside mascot-carpet.png, in image pixels (800 x 450):
@@ -42,9 +44,10 @@
   const BOT = (u) => 456.7 - 0.1067 * u;
 
   function layoutBand() {
+    geo.s = heroImg.offsetWidth / 800;
+    if (!(geo.s > 0)) return;
     const hr = hero.getBoundingClientRect();
     const sr = stage.getBoundingClientRect();
-    geo.s = heroImg.offsetWidth / 800;
     geo.L0 = sr.left - hr.left + heroImg.offsetLeft;
     geo.T0 = sr.top - hr.top + heroImg.offsetTop;
     // gradient across the band, skewed to follow its slope (-0.1)
@@ -62,7 +65,7 @@
     const Y = (v) => (T0 + s * v).toFixed(1);
     const uL = (-24 - L0) / s;
     const uR = Math.min(72, dx / s + 66);
-    if (uR <= uL) {
+    if (!(s > 0) || !Number.isFinite(uL) || !Number.isFinite(uR) || uR <= uL) {
       bandBody.setAttribute("points", "");
       bandShadow.setAttribute("points", "");
       return;
@@ -305,23 +308,27 @@
   let entrance = null;
   let split = null;
 
-  function heroEntrance() {
+  // The form is the point of the page: it starts arriving at 0.2 s and is readable
+  // by about 0.8 s; the whole entrance is over in about 1.2 s.
+  function heroEntrance(fontsLoaded) {
     const h1 = $(".hero h1");
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    tl.fromTo(".top", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.9, clearProps: "transform" }, 0);
-    if (window.SplitText) {
+    tl.fromTo(".top", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.6, clearProps: "transform" }, 0);
+    // Lines are only split once the display face is in: split with the fallback face,
+    // the lines would jump when Caprasimo swaps in mid-animation.
+    if (fontsLoaded && window.SplitText) {
       try { split = SplitText.create(h1, { type: "lines", mask: "lines" }); } catch (e) { split = null; }
     }
     gsap.set(h1, { visibility: "visible" });
-    if (split) tl.from(split.lines, { yPercent: 108, duration: 1.15, stagger: 0.085, onComplete: () => { split?.revert(); split = null; } }, 0.08);
-    else tl.from(h1, { opacity: 0, y: 24, duration: 1 }, 0.08);
+    if (split) tl.from(split.lines, { yPercent: 108, duration: 0.85, stagger: 0.07, onComplete: () => { split?.revert(); split = null; } }, 0.02);
+    else tl.from(h1, { opacity: 0, y: 20, duration: 0.7 }, 0.02);
 
     gsap.set([stage, band], { opacity: 1 });
     stageState.p = 0;
     applyStage();
-    tl.to(stageState, { p: 1, duration: 1.6, ease: "power3.out", onUpdate: applyStage }, 0.2);
-    tl.fromTo(".hero .lead, .hero .invite", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1.05, stagger: 0.09, clearProps: "transform" }, 0.5);
-    tl.add(() => squash(heroImg, 1.06, true), 1.62);
+    tl.to(stageState, { p: 1, duration: 1.15, ease: "power3.out", onUpdate: applyStage }, 0.1);
+    tl.fromTo(".hero .lead, .hero .invite", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, clearProps: "transform" }, 0.2);
+    tl.add(() => squash(heroImg, 1.06, true), 1.15);
     return tl;
   }
 
@@ -388,10 +395,12 @@
     rebuild();
   });
 
-  const fontsReady = Promise.race([
-    document.fonts ? document.fonts.ready : Promise.resolve(),
-    new Promise((r) => setTimeout(r, 1400)),
-  ]);
+  // Wait for the display face at most 450 ms: past that, the entrance plays with the
+  // fallback face (no line split) rather than keep the form hidden.
+  const displayFaceIn = () => !document.fonts || document.fonts.check('1em "Caprasimo"');
+  const fontsReady = displayFaceIn()
+    ? Promise.resolve()
+    : Promise.race([document.fonts.load('1em "Caprasimo"'), new Promise((r) => setTimeout(r, 450))]).catch(() => {});
 
   layoutBand();
   drawBand(0);
@@ -404,7 +413,7 @@
       fontsReady.then(() => {
         try {
           layoutBand();
-          entrance = heroEntrance();
+          entrance = heroEntrance(displayFaceIn());
         } catch (err) {
           showAtRest();
         }
