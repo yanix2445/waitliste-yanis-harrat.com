@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drop 02 · Portfolio V2 · Yanis Harrat</title>
+  <meta name="description" content="La v2 du portfolio de Yanis Harrat, technicien systèmes & réseaux à Paris, sort bientôt. Laissez votre e-mail : un seul message, le jour de l'ouverture.">
+  <meta name="theme-color" content="#ECE6DA">
+  <meta property="og:title" content="Drop 02 · Portfolio V2 · Yanis Harrat">
+  <meta property="og:description" content="La v2 sort bientôt. Un seul e-mail, le jour de l'ouverture.">
+  <meta property="og:image" content="/prototypes/drop/img/street.jpg">
+  <link rel="icon" href="/prototypes/assets/logo-yh.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fragment+Mono&display=swap">
+  <link rel="preload" as="image" href="/prototypes/drop/img/street.jpg">
+  <link rel="stylesheet" href="drop.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.remove("no-js");
+      d.classList.add("js");
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        d.classList.add("intro");
+        setTimeout(function () { d.classList.remove("intro"); }, 3200);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!--
+    Drop 02 (slug: drop). Concept: the v2 of the portfolio is announced like a
+    Paris streetwear drop; the waitlist is the drop's "Me prévenir de la sortie".
+    Faces: Archivo (wdth 62 condensed poster / 125 wide caps) + Fragment Mono.
+    Palette: bone, ink, paper, one acid orange taken from the mascot.
+  -->
+  <a class="skip" href="#email-hero">Aller à l'inscription</a>
+
+  <header class="top">
+    <span class="brand">
+      <img src="/prototypes/assets/logo-yh.png" alt="" width="512" height="512">
+      <span>Yanis Harrat</span>
+    </span>
+    <span class="top-ref">Paris — Sortie&nbsp;: bientôt</span>
+    <a class="top-link ulink" href="https://yanis-harrat.com" target="_blank" rel="noopener">Voir la v1<span class="sr-only"> (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <!-- 1 · Poster -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="hero-title">
+        <span class="sr-only">Drop 02 : </span>
+        <span class="mast" aria-hidden="true"><span class="mast-word" data-mast>Drop&nbsp;02</span></span>
+        <span class="hero-sub" data-intro>Portfolio V2 de Yanis Harrat</span>
+      </h1>
+
+      <div class="hero-visual">
+        <figure class="hero-photo frame">
+          <div class="frame-in">
+            <img src="/prototypes/drop/img/street.jpg" width="602" height="902" alt="Yanis Harrat dans une rue de Paris, en veste universitaire noire et blanche, sourire aux lèvres." fetchpriority="high">
+          </div>
+        </figure>
+        <div class="sticker" aria-hidden="true">
+          <img src="/prototypes/assets/mascot-watch.png" alt="" width="800" height="732">
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="lead" data-intro>La v2 de mon portfolio sort bientôt. Laissez votre e-mail&nbsp;: un message vous préviendra le jour de la sortie.</p>
+
+        <form class="entry entry--hero" data-waitlist action="/api/waitlist" method="post" data-intro>
+          <div class="entry-field">
+            <label class="entry-label" for="email-hero">Votre adresse e-mail</label>
+            <div class="entry-row">
+              <input id="email-hero" type="email" name="email" autocomplete="email" required placeholder="prenom@domaine.fr" spellcheck="false" autocapitalize="off" aria-describedby="msg-hero note-hero">
+              <button type="submit" class="btn btn--primary" data-magnetic>
+                <span class="btn-stack">
+                  <span class="btn-label">Me prévenir de la sortie</span>
+                  <span class="btn-busy" aria-hidden="true">Envoi en cours</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Ne pas remplir ce champ">
+          </div>
+          <p class="entry-msg" id="msg-hero" data-waitlist-message aria-live="polite"></p>
+          <p class="entry-note" id="note-hero">Un seul e-mail, le jour de l'ouverture. Lien de désinscription inclus.</p>
+          <div class="entry-ok" aria-hidden="true">
+            <img class="entry-ok-fig" src="/prototypes/assets/mascot-sent.png" alt="" width="800" height="732" loading="lazy">
+            <span class="entry-ok-stamp">Sur la liste</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Marquee band -->
+    <div class="band">
+      <p class="sr-only">Portfolio V2, bientôt, Paris, Yanis Harrat.</p>
+      <div class="band-track" aria-hidden="true">
+        <div class="band-group">
+          <span>Portfolio V2</span><span class="band-dash">—</span><span>Bientôt</span><span class="band-dash">—</span><span>Paris</span><span class="band-dash">—</span><span>Yanis Harrat</span><img src="/prototypes/assets/logo-yh.png" alt="" width="512" height="512">
+          <span>Portfolio V2</span><span class="band-dash">—</span><span>Bientôt</span><span class="band-dash">—</span><span>Paris</span><span class="band-dash">—</span><span>Yanis Harrat</span><img src="/prototypes/assets/logo-yh.png" alt="" width="512" height="512">
+        </div>
+        <div class="band-group">
+          <span>Portfolio V2</span><span class="band-dash">—</span><span>Bientôt</span><span class="band-dash">—</span><span>Paris</span><span class="band-dash">—</span><span>Yanis Harrat</span><img src="/prototypes/assets/logo-yh.png" alt="" width="512" height="512">
+          <span>Portfolio V2</span><span class="band-dash">—</span><span>Bientôt</span><span class="band-dash">—</span><span>Paris</span><span class="band-dash">—</span><span>Yanis Harrat</span><img src="/prototypes/assets/logo-yh.png" alt="" width="512" height="512">
+        </div>
+      </div>
+      <button type="button" class="band-toggle" aria-label="Pause du bandeau">
+        <span class="band-icon" aria-hidden="true"></span><span class="band-toggle-text">Pause</span>
+      </button>
+    </div>
+
+    <!-- 2 · Lookbook -->
+    <section class="lookbook on-dark" id="lookbook" aria-labelledby="lb-title">
+      <div class="lb-pin">
+        <div class="lb-track">
+          <div class="lb-intro">
+            <h2 id="lb-title" class="h2">Derrière le&nbsp;drop</h2>
+            <p class="lb-intro-text">Un portfolio se sort comme une collection&nbsp;: préparé en coulisses, dévoilé d'un coup. Voici qui prépare celui-ci.</p>
+            <span class="lb-hint" aria-hidden="true">4 looks <span class="lb-hint-arrow">→</span></span>
+          </div>
+
+          <div class="look">
+            <div class="look-copy">
+              <p class="look-line"><span>Yanis Harrat.</span></p>
+            </div>
+            <figure class="look-frame frame">
+              <span class="look-no" aria-hidden="true">01/04</span>
+              <div class="frame-in"><img src="/prototypes/assets/portrait.jpg" width="1122" height="1402" alt="Portrait de Yanis Harrat, veste en daim sombre, lumière chaude du soir." loading="lazy"></div>
+            </figure>
+          </div>
+
+          <div class="look look--high">
+            <div class="look-copy">
+              <p class="look-line"><span>Technicien systèmes &amp; réseaux.</span></p>
+            </div>
+            <figure class="look-frame frame">
+              <span class="look-no" aria-hidden="true">02/04</span>
+              <div class="frame-in"><img src="/prototypes/drop/img/terrace.jpg" width="472" height="766" alt="Yanis Harrat en gilet de costume sur une terrasse parisienne, ordinateur portable ouvert, la tour Eiffel au fond." loading="lazy" style="object-position:50% 40%"></div>
+            </figure>
+          </div>
+
+          <div class="look">
+            <div class="look-copy">
+              <p class="look-line"><span>En recherche d'alternance dès septembre&nbsp;2027.</span></p>
+              <p class="look-sub">BTS SIO SISR à l'AURLOM. Deux ans à Paris&nbsp;: 3 jours en entreprise, 2 jours à l'école.</p>
+            </div>
+            <figure class="look-frame frame">
+              <span class="look-no" aria-hidden="true">03/04</span>
+              <div class="frame-in"><img src="/prototypes/assets/photo-park.jpg" width="724" height="1086" alt="Yanis Harrat bras croisés dans un parc, sweat à capuche bleu clair." loading="lazy"></div>
+            </figure>
+          </div>
+
+          <div class="look look--tiles">
+            <div class="look-copy">
+              <p class="look-line"><span>La v1 tourne depuis le 17&nbsp;novembre&nbsp;2026.</span></p>
+              <p class="look-sub"><a class="ulink" href="https://yanis-harrat.com" target="_blank" rel="noopener">Voir la v1 sur yanis-harrat.com<span class="sr-only"> (nouvel onglet)</span> <span aria-hidden="true">↗</span></a></p>
+            </div>
+            <div class="look-tiles">
+              <figure class="tile frame">
+                <span class="look-no" aria-hidden="true">04/04</span>
+                <div class="frame-in"><img src="/prototypes/assets/photo-moulin-rouge.jpg" width="360" height="480" alt="Yanis Harrat de nuit devant le Moulin Rouge." loading="lazy"></div>
+              </figure>
+              <figure class="tile frame">
+                <div class="frame-in"><img src="/prototypes/assets/photo-coat.jpg" width="360" height="450" alt="Yanis Harrat en manteau noir, sourire." loading="lazy"></div>
+              </figure>
+            </div>
+          </div>
+
+          <div class="lb-end">
+            <p class="look-line"><span>La v2 arrive. Sans&nbsp;date.</span></p>
+            <p class="look-sub">Un e-mail le jour de la sortie, et c'est tout.</p>
+            <a class="btn btn--primary" href="#inscription" data-magnetic><span class="btn-stack"><span class="btn-label">Me prévenir de la sortie</span></span></a>
+          </div>
+        </div>
+        <div class="lb-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- 3 · Fiche du drop -->
+    <section class="spec" id="fiche" aria-labelledby="spec-title">
+      <div class="spec-grid">
+        <div class="spec-copy">
+          <h2 id="spec-title" class="h2">Fiche du&nbsp;drop</h2>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>Référence</dt><dd>Drop 02 — Portfolio V2</dd></div>
+            <div class="spec-row spec-row--picks">
+              <dt>Contenu</dt>
+              <dd>
+                <ul class="spec-picks">
+                  <li><button type="button" class="pick" aria-pressed="false" data-view="homelab" aria-controls="stage"><span class="pick-name">Homelab Proxmox / Docker</span><span class="pick-detail">OPNsense, VLAN, services auto-hébergés</span></button></li>
+                  <li><button type="button" class="pick" aria-pressed="false" data-view="ad" aria-controls="stage"><span class="pick-name">Lab Active Directory</span><span class="pick-detail">Sous Windows Server 2025</span></button></li>
+                  <li><button type="button" class="pick" aria-pressed="false" data-view="appkite" aria-controls="stage"><span class="pick-name">AppKite</span><span class="pick-detail">App macOS de barre de menus, en Swift</span></button></li>
+                </ul>
+              </dd>
+            </div>
+            <div class="spec-row"><dt>Lieu</dt><dd>Paris</dd></div>
+            <div class="spec-row"><dt>Disponibilité</dt><dd>Bientôt. Pas de date annoncée.</dd></div>
+            <div class="spec-row"><dt>Accès</dt><dd>Liste d'attente</dd></div>
+            <div class="spec-row"><dt>Tarif</dt><dd>Gratuit</dd></div>
+            <div class="spec-row"><dt>Notification</dt><dd>Un seul e-mail, le jour de l'ouverture</dd></div>
+          </dl>
+        </div>
+
+        <div class="spec-stage" id="stage">
+          <span class="stage-num" aria-hidden="true">02</span>
+          <div class="stage-item is-on" data-view="v2">
+            <div class="sign-wrap">
+              <img src="/prototypes/assets/mascot-sign.png" width="800" height="732" alt="La mascotte YH, figurine orange, brandit une pancarte « Portfolio V2 »." loading="lazy">
+              <span class="stage-sign" aria-hidden="true">Portfolio V2</span>
+            </div>
+          </div>
+          <div class="stage-item" data-view="homelab">
+            <img src="/prototypes/assets/mascot-server.png" width="800" height="732" alt="La mascotte YH assise sur un serveur rack." loading="lazy">
+          </div>
+          <div class="stage-item" data-view="ad">
+            <img src="/prototypes/assets/mascot-shield.png" width="800" height="732" alt="La mascotte YH en garde derrière un bouclier blanc." loading="lazy">
+          </div>
+          <div class="stage-item" data-view="appkite">
+            <img src="/prototypes/assets/mascot-project.png" width="800" height="732" alt="La mascotte YH ouvre un panneau d'application lumineux." loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Comment ça marche + ticket -->
+    <section class="how on-dark" id="inscription" aria-labelledby="how-title">
+      <div class="how-grid">
+        <div class="how-copy">
+          <h2 id="how-title" class="h2">Comment ça&nbsp;marche</h2>
+          <ol class="steps">
+            <li>
+              <span class="step-no" aria-hidden="true">01</span>
+              <div><h3>Vous laissez votre adresse.</h3><p>Une adresse e-mail, rien d'autre.</p></div>
+            </li>
+            <li>
+              <span class="step-no" aria-hidden="true">02</span>
+              <div><h3>La v2 se prépare.</h3><p>Pas de date annoncée. D'ici là, vous ne recevez rien.</p></div>
+            </li>
+            <li>
+              <span class="step-no" aria-hidden="true">03</span>
+              <div><h3>Le jour de la sortie, <span class="nowrap">un e-mail.</span></h3><p>Un seul, avec le lien vers la v2 et un lien pour vous désinscrire.</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="ticket-wrap">
+          <img class="ticket-peek" src="/prototypes/assets/mascot-peek.png" alt="" width="800" height="732" loading="lazy" aria-hidden="true">
+          <div class="ticket">
+            <div class="ticket-stub" aria-hidden="true">
+              <span class="stub-text">Drop 02 — Portfolio V2 — Paris</span>
+              <span class="barcode"></span>
+            </div>
+            <div class="ticket-main">
+              <h3 class="ticket-title">Votre ticket pour la sortie</h3>
+              <form class="entry entry--ticket" data-waitlist action="/api/waitlist" method="post">
+                <div class="entry-field">
+                  <label class="entry-label" for="email-end">Votre adresse e-mail</label>
+                  <div class="entry-row">
+                    <input id="email-end" type="email" name="email" autocomplete="email" required placeholder="prenom@domaine.fr" spellcheck="false" autocapitalize="off" aria-describedby="msg-end note-end">
+                    <button type="submit" class="btn btn--primary" data-magnetic>
+                      <span class="btn-stack">
+                        <span class="btn-label">Me prévenir de la sortie</span>
+                        <span class="btn-busy" aria-hidden="true">Envoi en cours</span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <div class="hp" aria-hidden="true">
+                  <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Ne pas remplir ce champ">
+                </div>
+                <p class="entry-msg" id="msg-end" data-waitlist-message aria-live="polite"></p>
+                <p class="entry-note" id="note-end">Votre adresse sert uniquement à vous prévenir de l'ouverture. Elle est conservée chez Resend et supprimée sur simple demande à <a class="ulink" href="mailto:yanis@yanis-harrat.com">yanis@yanis-harrat.com</a>.</p>
+                <div class="entry-ok" aria-hidden="true">
+                  <img class="entry-ok-fig" src="/prototypes/assets/mascot-sent.png" alt="" width="800" height="732" loading="lazy">
+                  <span class="entry-ok-stamp">Sur la liste</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-links">
+      <a class="ulink" href="mailto:yanis@yanis-harrat.com">yanis@yanis-harrat.com</a>
+      <a class="ulink" href="https://www.linkedin.com/in/yanis-harrat/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+      <a class="ulink" href="https://github.com/yanix2445" target="_blank" rel="noopener">GitHub<span class="sr-only"> (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+      <a class="ulink" href="https://yanis-harrat.com" target="_blank" rel="noopener">Portfolio v1<span class="sr-only"> (nouvel onglet)</span> <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="foot-mark" aria-hidden="true">Yanis Harrat</p>
+    <div class="foot-base">
+      <span>Drop 02 — Portfolio V2 · Paris</span>
+      <a class="ulink" href="#top">Haut de page <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="/prototypes/vendor/gsap.min.js" defer></script>
+  <script src="/prototypes/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/prototypes/vendor/SplitText.min.js" defer></script>
+  <script src="/prototypes/shared/waitlist.js" defer></script>
+  <script src="drop.js" defer></script>
+</body>
+</html>
