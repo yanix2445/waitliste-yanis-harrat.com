@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local design and agent tooling does not ship with the application.
+    ".agents/**",
+    ".claude/**",
+    ".impeccable/**",
+    ".taste-skill/**",
   ]),
 ]);
 

@@ -1,0 +1,91 @@
+.carpetLayout {
+  --carpet-width: clamp(40px, 11vw, 64px);
+  --carpet-aisle-gap: 40px;
+
+  @media (width >= 1024px) {
+    --carpet-width: clamp(96px, 8.6vw, 128px);
+  }
+}
+
+.sectionHeading {
+  font-size: clamp(2.2rem, 1rem + 4.1vw, 4.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+.mascotFloor {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 14%;
+    right: 14%;
+    bottom: var(--mascot-shadow-bottom, 1%);
+    height: 9%;
+    background: radial-gradient(closest-side, rgb(110 48 10 / 0.26), rgb(110 48 10 / 0));
+    pointer-events: none;
+  }
+}
+
+/* Contact shadow under the carpet roll and the shoe of the hero mascot */
+.heroIllustration::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 34%;
+  right: 2%;
+  top: 80%;
+  height: 20%;
+  background:
+    radial-gradient(closest-side, rgb(120 50 10 / 0.3), rgb(120 50 10 / 0)) 0 60% / 64% 70% no-repeat,
+    radial-gradient(closest-side, rgb(90 40 10 / 0.28), rgb(90 40 10 / 0)) 96% 12% / 34% 50% no-repeat;
+}
+
+/* The floor at the door, flooded orange by the carpet */
+.doorFloor {
+  background:
+    radial-gradient(60% 55% at 78% 58%, rgb(255 236 214 / 0.8), rgb(255 236 214 / 0) 70%),
+    linear-gradient(180deg, var(--carpet) 0%, #f96c15 100%);
+}
+.doorRoll {
+  background: linear-gradient(180deg, #a9400a 0%, #ee6513 20%, #ffb27a 44%, #fc7219 62%, #a9400a 100%);
+  box-shadow: 0 16px 24px -12px rgb(110 42 6 / 0.5);
+}
+
+/* The page stays readable before React hydrates. These entrances never block the form. */
+@media (prefers-reduced-motion: no-preference) {
+  .headerEntrance {
+    animation: enter-copy 500ms var(--ease-out-strong) both;
+    --enter-y: -10px;
+  }
+  .headingEntrance,
+  .introEntrance {
+    animation: enter-copy 680ms var(--ease-out-strong) both;
+    --enter-y: 20px;
+  }
+  .introEntrance {
+    animation-delay: 80ms;
+  }
+  .heroIllustration {
+    animation: enter-stage 1s var(--ease-out-strong) 80ms both;
+  }
+  .headerEntrance:focus-within {
+    animation: none;
+  }
+}
+
+@keyframes enter-copy {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-y));
+  }
+}
+
+@keyframes enter-stage {
+  from {
+    opacity: 0;
+    transform: translate(clamp(-390px, -27vw, -100px), clamp(10px, 2.7vw, 39px));
+  }
+}

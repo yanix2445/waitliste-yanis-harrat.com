@@ -1,26 +1,134 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Palette */
+  --paper: #fbf5ec;
+  --paper-2: #f4e9da;
+  --card: #fffcf7;
+  --ink: #1e1510;
+  --ink-2: #5a4639;
+  --ink-3: #7a6658;
+  --carpet: #fc7219;
+  --carpet-hi: #ff8a3d;
+  --carpet-lo: #e35e0e;
+  --carpet-deep: #b4450a;
+  --error: #a3221b;
+  --error-bg: #fff0ea;
+
+  /* shadcn/ui semantic tokens, mapped onto the palette */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --primary: var(--carpet);
+  --primary-foreground: var(--ink);
+  --muted-foreground: var(--ink-2);
+  --destructive: var(--error);
+  --border: rgb(30 21 16 / 0.24);
+  --input: var(--border);
+  --ring: var(--ink);
+  --radius: 1.5rem;
+
+  /* Layout */
+  --page-gutter: clamp(16px, 5.6vw, 80px);
+  --page-content-width: 1280px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-carpet: var(--carpet);
+  --color-carpet-hi: var(--carpet-hi);
+  --color-carpet-lo: var(--carpet-lo);
+  --color-carpet-deep: var(--carpet-deep);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --color-night-ink: #fff8ee;
+  --color-night-soft: #d4c5b3;
+
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-caprasimo), "Cooper Black", Georgia, serif;
+
+  --radius-lg: calc(var(--radius) - 4px);
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-optical-sizing: auto;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal text-ink;
+    text-wrap: balance;
+  }
+  h3 {
+    font-size: clamp(1.55rem, 1.05rem + 1.25vw, 2.25rem);
+    line-height: 1.04;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-carpet text-ink;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 10px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Content column shared by every section */
+@utility page-container {
+  width: 100%;
+  max-width: calc(var(--page-content-width) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* Text link whose underline draws away on hover */
+@utility underlined-link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  transition:
+    background-size 240ms var(--ease-out-strong),
+    color 160ms ease;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-size: 0 1.5px;
+      background-position: 100% 100%;
+    }
+  }
 }
