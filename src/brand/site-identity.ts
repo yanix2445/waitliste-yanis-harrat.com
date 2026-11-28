@@ -69,27 +69,27 @@ export const FEATURED_PROJECTS = {
 export const WAITLIST_FAQ_ITEMS = [
   {
     id: "portfolio-actuel",
-    question: "Où consulter le portfolio actuel et le CV de Yanis HARRAT dès aujourd'hui ?",
+    question: "Où voir mon portfolio actuel et mon CV sans attendre la v2 ?",
     answerPlain:
-      "La première version complète du portfolio est accessible dès maintenant sur https://yanis-harrat.com. Vous y trouverez les études de projets détaillées (/projets), la veille technologique (/veille) et le CV téléchargeable au format PDF (/cv/yanis-harrat-cv.pdf).",
+      "La première version est ouverte dès aujourd'hui sur https://yanis-harrat.com. Vous pouvez y lire mes études de projets détaillées (/projets), parcourir ma veille technologique (/veille) ou télécharger directement mon CV en PDF (/cv/yanis-harrat-cv.pdf).",
   },
   {
     id: "alternance-sisr-paris",
-    question: "Quel contrat d'alternance systèmes et réseaux recherche Yanis HARRAT à Paris ?",
+    question: "Quelle alternance systèmes et réseaux je recherche à Paris ?",
     answerPlain:
-      "Yanis HARRAT recherche une alternance de deux ans comme technicien systèmes et réseaux à Paris ou en Île-de-France à partir de septembre 2027, dans le cadre d'un BTS SIO option SISR à l'AURLOM (rythme de trois jours en entreprise et deux jours à l'école). Il s'appuie sur une première expérience helpdesk N1/N2 au Secours Catholique (Microsoft 365, Entra ID, Intune, Active Directory).",
+      "Un contrat de deux ans à Paris ou en Île-de-France dès septembre 2027, pour mon BTS SIO option SISR à l'AURLOM : trois jours en entreprise, deux jours à l'école. Après une première expérience N1/N2 au Secours Catholique (Microsoft 365, Entra ID, Intune, Active Directory), vous pouvez me joindre directement depuis https://yanis-harrat.com/contact.",
   },
   {
     id: "fonctionnement-liste",
-    question: "Que se passe-t-il après mon inscription sur la liste d'invités de la v2 ?",
+    question: "Combien d'e-mails allez-vous recevoir en laissant votre adresse ?",
     answerPlain:
-      "Votre adresse e-mail est enregistrée uniquement pour l'annonce d'ouverture. Vous recevrez un seul e-mail le jour où la v2 du portfolio sera en ligne, accompagné d'un lien de désinscription immédiate. Aucune relance commerciale ni newsletter périodique n'est envoyée.",
+      "Un seul, le jour où la v2 ouvre, avec le lien direct du nouveau site et de quoi vous désinscrire en un clic. Votre adresse ne sert à rien d'autre : aucune relance entre-temps ni newsletter périodique.",
   },
   {
     id: "sujets-veille-technologique",
-    question: "Quels sujets couvre la veille technologique publiée sur yanis-harrat.com ?",
+    question: "De quoi parle ma veille sur l'IA en systèmes et réseaux ?",
     answerPlain:
-      "La veille technologique étudie l'usage concret de l'intelligence artificielle comme copilote de l'administrateur systèmes et réseaux, sans compromis sur la sécurité ni la traçabilité : diagnostic de panne sur homelab selon les recommandations de l'ANSSI sur l'IA agentique, et périmètre d'autonomie d'un agent IA en support informatique.",
+      "D'une vraie question de terrain : ce qu'on peut confier à un agent IA quand une panne tombe, et où poser la limite. J'y teste le diagnostic d'incident sur mon homelab d'après le guide de l'ANSSI sur l'IA agentique (/veille/ia-copilote-depannage-homelab), puis la place d'un copilote IA au quotidien pour un technicien informatique (/veille/ia-copilote-technicien-informatique), sans lâcher les accès ni la traçabilité.",
   },
 ] as const;
 

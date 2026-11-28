@@ -42,11 +42,11 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger grid min-h-16 w-full cursor-pointer items-start gap-x-3 rounded-xl py-5 text-left select-none [-webkit-tap-highlight-color:transparent] sm:gap-x-4",
+          "group/accordion-trigger -mx-3 grid min-h-20 w-[calc(100%+1.5rem)] cursor-pointer items-center gap-x-4 rounded-2xl px-3 py-7 text-left select-none [-webkit-tap-highlight-color:transparent] sm:gap-x-7 sm:py-8",
           indexLabel
-            ? "grid-cols-[2rem_minmax(0,1fr)_auto] sm:grid-cols-[2.75rem_minmax(0,1fr)_auto]"
+            ? "grid-cols-[2.25rem_minmax(0,1fr)_auto] sm:grid-cols-[3.25rem_minmax(0,1fr)_auto]"
             : "grid-cols-[minmax(0,1fr)_auto]",
-          "outline-none focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ring",
+          "outline-none focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring",
           "aria-disabled:pointer-events-none aria-disabled:opacity-50",
           className,
         )}
@@ -56,19 +56,19 @@ function AccordionTrigger({
           <>
             <span
               aria-hidden="true"
-              className="pt-0.5 font-display text-[1.05rem] leading-[1.2] text-ink-3 tabular-nums transition-colors duration-200 ease-out-strong pointer-fine:group-hover/accordion-trigger:text-ink-2 group-data-panel-open/accordion-trigger:text-carpet-deep sm:text-[1.15rem]"
+              className="font-display text-[1.15rem] leading-none text-ink-3 tabular-nums transition-colors duration-200 ease-out-strong pointer-fine:group-hover/accordion-trigger:text-ink-2 group-data-panel-open/accordion-trigger:text-carpet-deep sm:text-[1.35rem]"
             >
               {indexLabel}
             </span>{" "}
           </>
         )}
-        <span className="pt-px text-[clamp(1.0625rem,1rem+0.28vw,1.25rem)] leading-[1.32] font-[650] tracking-[-0.01em] text-pretty text-ink transition-colors duration-150 pointer-fine:group-hover/accordion-trigger:text-carpet-deep">
+        <span className="text-[clamp(1.125rem,1.02rem+0.42vw,1.4rem)] leading-[1.35] font-[650] tracking-[-0.012em] text-pretty text-ink transition-colors duration-150 pointer-fine:group-hover/accordion-trigger:text-carpet-deep">
           {children}
         </span>
         <span
           aria-hidden="true"
           className={cn(
-            "mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border-[1.5px] border-border text-ink-2",
+            "grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-border text-ink-2 max-sm:size-9",
             "transition-[transform,background-color,border-color,color] duration-200 ease-out-strong",
             "pointer-fine:group-hover/accordion-trigger:border-ink-2 pointer-fine:group-hover/accordion-trigger:bg-paper-2/70 pointer-fine:group-hover/accordion-trigger:text-ink",
             "group-data-panel-open/accordion-trigger:border-carpet-deep group-data-panel-open/accordion-trigger:bg-carpet/14 group-data-panel-open/accordion-trigger:text-carpet-deep",
@@ -77,7 +77,7 @@ function AccordionTrigger({
         >
           <Plus
             strokeWidth={2.1}
-            className="size-4 transition-transform duration-220 ease-out-strong motion-safe:group-data-panel-open/accordion-trigger:rotate-45"
+            className="size-[18px] transition-transform duration-220 ease-out-strong motion-safe:group-data-panel-open/accordion-trigger:rotate-45 max-sm:size-4"
           />
         </span>
       </AccordionPrimitive.Trigger>
@@ -103,8 +103,8 @@ function AccordionContent({
     >
       <div
         className={cn(
-          "pt-0.5 pb-6 text-[1rem] leading-[1.58] text-pretty text-ink-2",
-          indented && "pr-2 pl-11 sm:pr-12 sm:pl-15",
+          "pt-1 pb-8 text-[clamp(1rem,0.97rem+0.2vw,1.1rem)] leading-[1.65] text-pretty text-ink-2 sm:pb-10",
+          indented && "pr-3 pl-13 sm:pr-16 sm:pl-20",
           className,
         )}
       >

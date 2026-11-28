@@ -15,7 +15,7 @@ const LINKS = [
 /** Who sends the invitation. */
 export function HostProfile() {
   return (
-    <section id="host" className="pt-[clamp(24px,3vw,48px)] pb-[clamp(56px,6vw,96px)]">
+    <section id="host" className="pt-[clamp(32px,4vw,56px)] pb-[clamp(104px,12vw,172px)]">
       <div className="page-container grid items-center gap-8 max-lg:pr-[calc(var(--page-gutter)+var(--carpet-width)+18px)] lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-[clamp(40px,6vw,88px)] lg:pr-[calc(var(--page-gutter)+var(--carpet-width)+64px)]">
         <figure className="group relative aspect-[4/5] overflow-hidden rounded-[999px_999px_28px_28px] bg-paper-2 outline-1 -outline-offset-1 outline-(--image-outline) [box-shadow:var(--portrait-shadow)] max-lg:w-[min(100%,300px)]">
           <Image
@@ -43,7 +43,7 @@ export function HostProfile() {
               veille technologique
             </a>{" "}
             sont publiés sur{" "}
-            <a href={PORTFOLIO_URLS.home} rel="me" className="underlined-link font-[650] text-ink">
+            <a href={PORTFOLIO_URLS.home} rel="me" className="underlined-link font-[650] whitespace-nowrap text-ink">
               {SITE_IDENTITY.v1Label}
             </a>
             .
