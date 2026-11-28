@@ -2,6 +2,7 @@ import type { JSX } from "react";
 import type { ShareImageAssets } from "../share-image-assets";
 import { AfficheOrange } from "./affiche-orange";
 import { Couverture } from "./couverture";
+import { Paris } from "./paris";
 import { PlanCine } from "./plan-cine";
 import { PorteEntrouverte } from "./porte-entrouverte";
 import { TapisOrange } from "./tapis-orange";
@@ -31,6 +32,14 @@ export const SHARE_IMAGE_PROTOTYPES: ShareImagePrototype[] = [
     family: "photo",
     pitch: "Une couverture de magazine : aplat orange, « v2 » géant derrière toi détouré, gros titre « Liste d'invités ».",
     render: Couverture,
+  },
+  {
+    id: "paris",
+    letter: "F",
+    name: "Paris",
+    family: "photo",
+    pitch: "Mise en page éditoriale : ta photo de rue à Paris pleine hauteur, un talon orange, le titre sur fond crème.",
+    render: Paris,
   },
   {
     id: "tapis-orange",
