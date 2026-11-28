@@ -8,7 +8,7 @@ const buttonVariants = cva(
     "transition-[color,background-color,border-color,box-shadow,transform,translate] duration-160 ease-out-strong outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
     "disabled:pointer-events-none disabled:opacity-50",
     "aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20",
-    "motion-safe:not-disabled:active:not-aria-[haspopup]:scale-[0.96]",
+    "motion-safe:not-disabled:not-aria-disabled:active:not-aria-[haspopup]:scale-[0.96]",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   ],
   {
@@ -20,7 +20,7 @@ const buttonVariants = cva(
           "[box-shadow:var(--cta-shadow)] duration-200 ease-out-strong [-webkit-tap-highlight-color:transparent]",
           "before:pointer-events-none before:absolute before:inset-x-4 before:top-1 before:h-[42%] before:rounded-full before:bg-linear-to-b before:from-(--cta-sheen) before:to-transparent before:transition-transform before:duration-200",
           "motion-safe:pointer-fine:hover:-translate-y-px pointer-fine:hover:bg-carpet-hi pointer-fine:hover:[box-shadow:var(--cta-shadow-hover)] motion-safe:pointer-fine:hover:before:-translate-y-px",
-          "motion-safe:active:translate-y-0 motion-safe:active:scale-[0.97] focus-visible:ring-0 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ring",
+          "motion-safe:not-disabled:not-aria-disabled:active:translate-y-0 motion-safe:not-disabled:not-aria-disabled:active:scale-[0.97] focus-visible:ring-0 focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ring",
         ],
         outline:
           "border-[1.5px] border-border-strong bg-card/78 text-foreground backdrop-blur-md hover:border-foreground hover:bg-card-hi aria-expanded:border-foreground aria-expanded:bg-card-hi",

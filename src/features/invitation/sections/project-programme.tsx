@@ -81,7 +81,7 @@ export function ProjectProgramme() {
         className="page-container grid lg:grid-cols-[minmax(0,1fr)_calc(var(--carpet-width)+2*var(--carpet-aisle-gap))_minmax(0,1fr)]"
       >
         <div className="max-lg:contents lg:col-start-1 lg:row-start-1 lg:grid lg:content-start">
-          <header className="lg:pt-2">
+          <div className="lg:pt-2">
             <h2 className={styles.sectionHeading} id="prog-title">Au programme</h2>
             <p className="mt-4 max-w-[27rem] text-[clamp(1.0625rem,1rem+0.3vw,1.25rem)] text-ink-2">
               Ce que je construis pendant que la v2 se prépare, et que je documente déjà dans{" "}
@@ -90,7 +90,7 @@ export function ProjectProgramme() {
               </a>
               .
             </p>
-          </header>
+          </div>
           <span
             data-carpet="entry"
             aria-hidden="true"
