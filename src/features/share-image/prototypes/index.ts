@@ -1,6 +1,7 @@
 import type { JSX } from "react";
 import type { ShareImageAssets } from "../share-image-assets";
 import { AfficheOrange } from "./affiche-orange";
+import { Couverture } from "./couverture";
 import { PlanCine } from "./plan-cine";
 import { PorteEntrouverte } from "./porte-entrouverte";
 import { TapisOrange } from "./tapis-orange";
@@ -22,6 +23,14 @@ export const SHARE_IMAGE_PROTOTYPES: ShareImagePrototype[] = [
     family: "photo",
     pitch: "Ton portrait au bokeh doré sort de la nuit à droite, le titre crème à gauche. Sombre, chaud, il ressort dans un fil clair.",
     render: PlanCine,
+  },
+  {
+    id: "couverture",
+    letter: "E",
+    name: "Couverture",
+    family: "photo",
+    pitch: "Une couverture de magazine : aplat orange, « v2 » géant derrière toi détouré, gros titre « Liste d'invités ».",
+    render: Couverture,
   },
   {
     id: "tapis-orange",
