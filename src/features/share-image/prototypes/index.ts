@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import type { ShareImageAssets } from "../share-image-assets";
+import { AfficheOrange } from "./affiche-orange";
 import { PorteEntrouverte } from "./porte-entrouverte";
 import { TapisOrange } from "./tapis-orange";
 
@@ -28,5 +29,13 @@ export const SHARE_IMAGE_PROTOTYPES: ShareImagePrototype[] = [
     family: "mascotte",
     pitch: "La nuit, une porte qui laisse filer la lumière. Sombre et chaud, il se détache dans un fil clair.",
     render: PorteEntrouverte,
+  },
+  {
+    id: "affiche-orange",
+    letter: "C",
+    name: "Affiche",
+    family: "mascotte",
+    pitch: "Un aplat orange façon affiche, la mascotte brandit l'unique e-mail, ton visage signe en bas.",
+    render: AfficheOrange,
   },
 ];
