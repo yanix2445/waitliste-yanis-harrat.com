@@ -1,6 +1,15 @@
-import { FEATURED_PROJECTS, PORTFOLIO_URLS, SITE_IDENTITY } from "@/brand/site-identity";
+import {
+  FEATURED_PROJECTS,
+  PORTFOLIO_URLS,
+  SITE_IDENTITY,
+  WAITLIST_FAQ_ITEMS,
+} from "@/brand/site-identity";
 
 export const dynamic = "force-static";
+
+const faqMarkdown = WAITLIST_FAQ_ITEMS.map(
+  (item) => `### ${item.question}\n${item.answerPlain}`,
+).join("\n\n");
 
 const LLMS_FULL_TXT = `# ${SITE_IDENTITY.name} — Documentation complète de la liste d'invités v2
 
@@ -8,9 +17,9 @@ URL canonique de cette page : ${SITE_IDENTITY.waitlistUrl}
 Portfolio principal en ligne (v1) : ${PORTFOLIO_URLS.home}
 Dernière mise à jour : 2026-11-28
 
-## Résumé
+## Profil et expérience
 
-${SITE_IDENTITY.name} est ${SITE_IDENTITY.role.toLowerCase()} à ${SITE_IDENTITY.location}. Il prépare actuellement la deuxième version (v2) de son portfolio professionnel tout en maintenant la première version en ligne sur ${PORTFOLIO_URLS.home} depuis le 17 novembre 2026.
+${SITE_IDENTITY.name} est ${SITE_IDENTITY.role.toLowerCase()} à ${SITE_IDENTITY.location} (${SITE_IDENTITY.region}). ${SITE_IDENTITY.experienceSummary} Il prépare actuellement la deuxième version (v2) de son portfolio professionnel tout en maintenant la première version en ligne sur ${PORTFOLIO_URLS.home} depuis le 17 novembre 2026.
 
 ## Recherche d'alternance (septembre 2027)
 
@@ -46,12 +55,9 @@ Index complet des réalisations : ${PORTFOLIO_URLS.projects}
 - Article — L'IA copilote de dépannage dans un homelab : ${PORTFOLIO_URLS.veilleDepannage}
 - Article — L'IA comme copilote du technicien informatique : ${PORTFOLIO_URLS.veilleTechnicien}
 
-## Fonctionnement de la liste d'invités v2
+## Questions fréquentes
 
-1. Le visiteur saisit son adresse e-mail sur ${SITE_IDENTITY.waitlistUrl}/#signup.
-2. La v2 n'a pas de date d'ouverture annoncée : elle ouvrira lorsqu'elle sera terminée.
-3. Le jour de l'ouverture, un unique e-mail est envoyé avec le lien de la v2 et un lien de désinscription en un clic.
-4. Les adresses sont stockées chez Resend uniquement pour cet envoi et supprimées sur simple demande à ${SITE_IDENTITY.email}.
+${faqMarkdown}
 
 ## Liens officiels
 

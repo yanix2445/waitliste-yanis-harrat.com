@@ -47,7 +47,8 @@ export function WaitlistFormFields({
               autoComplete="email"
               inputMode="email"
               enterKeyHint="send"
-              autoCapitalize="off"
+              autoCorrect="off"
+              autoCapitalize="none"
               spellCheck={false}
               placeholder="prenom@domaine.fr"
               required
@@ -64,7 +65,6 @@ export function WaitlistFormFields({
             variant="cta"
             size="cta"
             aria-disabled={isSending}
-            aria-label={isSending ? "Envoi en cours" : undefined}
             className="group-data-[state=sending]/waitlist:cursor-progress"
           >
             <span className="transition-opacity duration-150 group-data-[state=sending]/waitlist:opacity-0">

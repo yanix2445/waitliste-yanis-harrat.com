@@ -1,7 +1,7 @@
-import mascotMail from "../images/mascot-with-letter.png";
 import mascotSent from "@/brand/mascot-with-envelope.png";
-import mascotStairs from "../images/mascot-building-stairs.png";
 import { AnimatedMascot } from "../animated-mascot";
+import mascotStairs from "../images/mascot-building-stairs.png";
+import mascotMail from "../images/mascot-with-letter.png";
 import styles from "../invitation.module.css";
 
 const STEPS = [
@@ -13,7 +13,7 @@ const STEPS = [
   },
   {
     title: "Je termine la v2",
-    text: "Pas de date annoncée : elle ouvrira quand elle sera prête.",
+    text: "Pas de date annoncée\u00a0: elle ouvrira quand elle sera prête.",
     image: mascotStairs,
     alt: "La mascotte pose une marche d'escalier.",
   },
@@ -28,15 +28,18 @@ const STEPS = [
 /** Three steps, the mascots standing on the carpet as it crosses the page. */
 export function SignupSteps() {
   return (
-    <section id="how-it-works" aria-labelledby="steps-title" className="pt-4 pb-[clamp(56px,6vw,80px)]">
+    <section id="how-it-works" className="pt-4 pb-[clamp(56px,6vw,80px)]">
       <div className="page-container max-lg:pr-[calc(var(--page-gutter)+var(--carpet-width)+18px)] lg:px-[calc(var(--page-gutter)+var(--carpet-width)+56px)]">
         <h2 className={styles.sectionHeading} id="steps-title">Comment ça se passe</h2>
-        <ol className="mt-8 grid gap-12 lg:mt-[clamp(28px,4vw,56px)] lg:grid-cols-3 lg:gap-x-[clamp(24px,3vw,48px)] lg:gap-y-0">
+        <ol
+          role="list"
+          className="mt-8 grid gap-12 lg:mt-[clamp(28px,4vw,56px)] lg:grid-cols-3 lg:gap-x-[clamp(24px,3vw,48px)] lg:gap-y-0"
+        >
           {STEPS.map((step, index) => (
             <li key={step.title} className="lg:grid lg:grid-rows-[auto_var(--carpet-width)_auto] lg:content-start">
-              <div className={`${styles.mascotFloor} w-[min(70%,260px)] lg:z-1 lg:mb-[calc(var(--carpet-width)*-0.74)] lg:w-[min(100%,280px)] lg:justify-self-center lg:[--mascot-shadow-bottom:3%]`}>
+              <figure className={`${styles.mascotFloor} w-[min(70%,260px)] lg:z-1 lg:mb-[calc(var(--carpet-width)*-0.74)] lg:w-[min(100%,280px)] lg:justify-self-center lg:[--mascot-shadow-bottom:3%]`}>
                 <AnimatedMascot src={step.image} alt={step.alt} sizes="(min-width: 1024px) 280px, 260px" />
-              </div>
+              </figure>
               {/* The carpet runs along this row; the first one tells it where. */}
               <span
                 data-carpet={index === 0 ? "floor" : undefined}

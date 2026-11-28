@@ -503,7 +503,6 @@ export function ThemeToggle() {
               key={value}
               value={value}
               aria-label={label}
-              title={label}
             >
               <span
                 ref={(el) => {

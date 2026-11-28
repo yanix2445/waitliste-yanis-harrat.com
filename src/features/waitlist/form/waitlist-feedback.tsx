@@ -17,43 +17,42 @@ export function WaitlistFeedback({ id, feedbackRef, state, message, email }: Wai
   const isProblem = state === "invalid" || state === "error";
 
   return (
-    <>
-      <span role="status" className="sr-only">
-        {state === "sending" ? "Envoi en cours…" : ""}
-      </span>
-      <div
-        ref={feedbackRef}
-        id={id}
-        tabIndex={-1}
-        aria-live="polite"
-        aria-atomic="true"
-        className="outline-none [overflow-wrap:anywhere] empty:absolute"
-      >
-        {message && isProblem && (
-          <Alert variant={state === "invalid" ? "destructive" : "warning"}>
-            <WaitlistAlertIcon />
-            <AlertTitle>{message.title}</AlertTitle>
-            <AlertDescription>{message.detail}</AlertDescription>
-          </Alert>
-        )}
-        {message && state === "success" && (
-          <p className="border-t-[1.5px] border-dashed border-border pt-3 text-[0.9375rem] leading-[1.45] text-muted-foreground">
-            <strong className="font-bold text-foreground">{message.title}</strong>{" "}
-            {email && (
-              <>
-                <b className="font-bold text-foreground">{email}</b> est sur la liste.{" "}
-              </>
-            )}
-            {message.detail}{" "}
-            En attendant, découvrez mes projets sur{" "}
-            <a href={PORTFOLIO_URLS.home} className="underlined-link font-[650] text-foreground">
-              {SITE_IDENTITY.v1Label}
-            </a>
-            .
-          </p>
-        )}
-      </div>
-    </>
+    <div
+      ref={feedbackRef}
+      id={id}
+      tabIndex={-1}
+      className="outline-none [overflow-wrap:anywhere] empty:absolute"
+    >
+      {message && isProblem && (
+        <Alert
+          variant={state === "invalid" ? "destructive" : "warning"}
+          role={state === "error" ? "alert" : undefined}
+        >
+          <WaitlistAlertIcon />
+          <AlertTitle>{message.title}</AlertTitle>
+          <AlertDescription>{message.detail}</AlertDescription>
+        </Alert>
+      )}
+      {message && state === "success" && (
+        <p
+          role="status"
+          className="border-t-[1.5px] border-dashed border-border pt-3 text-[0.9375rem] leading-[1.45] text-muted-foreground"
+        >
+          <strong className="font-bold text-foreground">{message.title}</strong>{" "}
+          {email && (
+            <>
+              <strong className="font-bold text-foreground">{email}</strong> est sur la liste.{" "}
+            </>
+          )}
+          {message.detail}{" "}
+          En attendant, découvrez mes projets sur{" "}
+          <a href={PORTFOLIO_URLS.home} rel="me" className="underlined-link font-[650] text-foreground">
+            {SITE_IDENTITY.v1Label}
+          </a>
+          .
+        </p>
+      )}
+    </div>
   );
 }
 

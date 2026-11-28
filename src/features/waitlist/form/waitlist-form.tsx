@@ -6,17 +6,18 @@ import { FIELD_ERRORS, OUTCOME_COPY } from "../signup-outcome";
 import { useWaitlistForm } from "./use-waitlist-form";
 import { WaitlistFeedback, type WaitlistFormState } from "./waitlist-feedback";
 import { WaitlistFormFields } from "./waitlist-form-fields";
-import { WaitlistTicket, WaitlistTicketMascot } from "./waitlist-ticket";
 import styles from "./waitlist-form.module.css";
+import { WaitlistTicket, WaitlistTicketMascot } from "./waitlist-ticket";
 
 type WaitlistFormProps = {
   id: string;
   inputId: string;
+  ariaLabelledBy: string;
   stub?: "carpet" | "ink";
   className?: string;
 };
 
-export function WaitlistForm({ id, inputId, stub = "carpet", className }: WaitlistFormProps) {
+export function WaitlistForm({ id, inputId, ariaLabelledBy, stub = "carpet", className }: WaitlistFormProps) {
   const { phase, recordedEmail, onSubmit, onEdit } = useWaitlistForm();
   const feedbackId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -42,6 +43,8 @@ export function WaitlistForm({ id, inputId, stub = "carpet", className }: Waitli
   return (
     <form
       id={id}
+      aria-labelledby={ariaLabelledBy}
+      aria-busy={isSending || undefined}
       action="/api/waitlist"
       method="post"
       noValidate

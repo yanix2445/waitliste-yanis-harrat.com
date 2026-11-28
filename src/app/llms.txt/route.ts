@@ -4,17 +4,17 @@ export const dynamic = "force-static";
 
 const LLMS_TXT = `# ${SITE_IDENTITY.name} — Liste d'invités du portfolio v2
 
-> Page d'invitation (${SITE_IDENTITY.waitlistUrl}) pour l'ouverture de la deuxième version du portfolio de ${SITE_IDENTITY.name}, technicien systèmes et réseaux à Paris. ${SITE_IDENTITY.alternanceSummary}
+> Page d'invitation (${SITE_IDENTITY.waitlistUrl}) pour l'ouverture de la deuxième version du portfolio de ${SITE_IDENTITY.name}, technicien systèmes et réseaux à Paris. ${SITE_IDENTITY.experienceSummary} ${SITE_IDENTITY.alternanceSummary}
 
 - Portfolio v1 actuellement en ligne (depuis le 17 novembre 2026) : ${PORTFOLIO_URLS.home}
-- Fonctionnement de la liste d'invités : inscription par adresse e-mail, un seul message envoyé le jour de l'ouverture de la v2, avec lien de désinscription.
+- Fonctionnement de la liste d'invités : inscription par adresse e-mail sur ${SITE_IDENTITY.waitlistUrl}/#signup, un seul message envoyé le jour de l'ouverture de la v2, avec lien de désinscription immédiate.
 - Version complète pour agents IA : ${SITE_IDENTITY.waitlistUrl}/llms-full.txt
 
 ## Projets documentés sur le portfolio actuel
 
-- [${FEATURED_PROJECTS.activeDirectory.title}](${FEATURED_PROJECTS.activeDirectory.href}) : ${FEATURED_PROJECTS.activeDirectory.text} (${FEATURED_PROJECTS.activeDirectory.tags.join(", ")})
-- [${FEATURED_PROJECTS.homelab.title}](${FEATURED_PROJECTS.homelab.href}) : ${FEATURED_PROJECTS.homelab.text} (${FEATURED_PROJECTS.homelab.tags.join(", ")})
-- [${FEATURED_PROJECTS.appkite.title}](${FEATURED_PROJECTS.appkite.href}) : ${FEATURED_PROJECTS.appkite.text} (${FEATURED_PROJECTS.appkite.tags.join(", ")})
+- [${FEATURED_PROJECTS.activeDirectory.title}](${FEATURED_PROJECTS.activeDirectory.href}) : ${FEATURED_PROJECTS.activeDirectory.text}
+- [${FEATURED_PROJECTS.homelab.title}](${FEATURED_PROJECTS.homelab.href}) : ${FEATURED_PROJECTS.homelab.text}
+- [${FEATURED_PROJECTS.appkite.title}](${FEATURED_PROJECTS.appkite.href}) : ${FEATURED_PROJECTS.appkite.text}
 - [Tous les projets](${PORTFOLIO_URLS.projects})
 
 ## Ressources et veille sur yanis-harrat.com

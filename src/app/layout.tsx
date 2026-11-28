@@ -18,9 +18,9 @@ const display = Caprasimo({
   display: "swap",
 });
 
-const DEFAULT_TITLE = "Yanis HARRAT · Liste d'invités du portfolio v2";
+const DEFAULT_TITLE = "Liste d'invités du portfolio v2 · Yanis HARRAT";
 const DEFAULT_DESCRIPTION =
-  "La v2 du portfolio de Yanis HARRAT (technicien systèmes et réseaux à Paris) se prépare. Laissez votre e-mail : un seul message le jour de l'ouverture.";
+  "Portfolio v2 de Yanis HARRAT, technicien systèmes et réseaux à Paris (alternance BTS SIO SISR sept. 2027). Un seul e-mail à l'ouverture, v1 en ligne.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_IDENTITY.waitlistUrl),
@@ -29,12 +29,27 @@ export const metadata: Metadata = {
     template: "%s · Yanis HARRAT",
   },
   description: DEFAULT_DESCRIPTION,
+  keywords: [
+    "Yanis Harrat",
+    "Yanis HARRAT",
+    "technicien systèmes et réseaux Paris",
+    "alternance BTS SIO SISR Paris",
+    "portfolio systèmes et réseaux",
+    "Windows Server 2025 Active Directory",
+    "homelab Proxmox OPNsense Docker",
+    "AppKite macOS Swift",
+  ],
   applicationName: "Liste d'invités · Yanis HARRAT",
   authors: [{ name: SITE_IDENTITY.name, url: SITE_IDENTITY.v1 }],
   creator: SITE_IDENTITY.name,
   publisher: SITE_IDENTITY.name,
   category: "technology",
   referrer: "origin-when-cross-origin",
+  formatDetection: {
+    telephone: false,
+    address: false,
+    email: false,
+  },
   alternates: {
     canonical: "/",
     types: {
@@ -53,8 +68,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
-    description:
-      "La v2 du portfolio de Yanis HARRAT se prépare. Un seul e-mail le jour de l'ouverture.",
+    description: DEFAULT_DESCRIPTION,
   },
   robots: {
     index: true,
