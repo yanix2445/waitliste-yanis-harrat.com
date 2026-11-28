@@ -7,12 +7,6 @@ import styles from "./invitation.module.css";
 export function InvitationHeader() {
   return (
     <header className={`${styles.headerEntrance} absolute inset-x-0 top-0 z-20`}>
-      <a
-        href="#email-hero"
-        className="fixed top-3 left-(--page-gutter) z-100 -translate-y-[160%] rounded-full bg-ink px-[18px] py-3 font-[650] text-paper duration-200 ease-out-strong motion-safe:transition-transform focus-visible:translate-y-0 focus-visible:outline-carpet"
-      >
-        Aller au formulaire d&apos;inscription
-      </a>
       <div className="page-container flex items-center justify-between gap-4 py-[18px]">
         <a
           href="#top"
