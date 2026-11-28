@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 56" width="1280" height="56" role="img" aria-label="Un tapis orange se déroule">
+<style>
+.strip{transform-box:fill-box;transform-origin:0 50%;animation:grow 2.2s cubic-bezier(.65,0,.35,1) both}
+.roll{animation:roll 2.2s cubic-bezier(.65,0,.35,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes roll{from{transform:translateX(0);opacity:1}96%{opacity:1}to{transform:translateX(1240px);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6883f"/><stop offset="1" stop-color="#d9561a"/></linearGradient></defs>
+<g class="strip">
+  <rect x="0" y="18" width="1280" height="26" rx="4" fill="#9a3c12" opacity=".22"/>
+  <rect x="0" y="14" width="1280" height="26" rx="4" fill="url(#g)"/>
+  <line x1="6" x2="1274" y1="19" y2="19" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <line x1="6" x2="1274" y1="35" y2="35" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="8 6"/>
+</g>
+<g class="roll">
+  <rect x="4" y="8" width="34" height="38" rx="17" fill="#d9561a"/>
+  <rect x="9" y="13" width="24" height="28" rx="12" fill="none" stroke="#9a3c12" stroke-width="2"/>
+  <rect x="15" y="19" width="12" height="16" rx="6" fill="none" stroke="#9a3c12" stroke-width="2"/>
+</g>
+</svg>
