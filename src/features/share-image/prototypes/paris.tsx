@@ -74,12 +74,12 @@ export function Paris({ images }: ShareImageAssets) {
             style={{
               display: "flex",
               fontSize: 20,
-              letterSpacing: "0.2em",
+              letterSpacing: "0.16em",
               textTransform: "uppercase",
               color: C.carpetDeep,
             }}
           >
-            Portfolio v2 · Liste d&apos;invités
+            {SITE_IDENTITY.role} · {SITE_IDENTITY.location}
           </div>
 
           <div
@@ -88,20 +88,32 @@ export function Paris({ images }: ShareImageAssets) {
               flexDirection: "column",
               marginTop: 24,
               fontFamily: "Caprasimo",
-              fontSize: 90,
-              lineHeight: 0.95,
+              fontSize: 84,
+              lineHeight: 0.96,
               letterSpacing: "-0.02em",
             }}
           >
-            <span>Votre{" "}nom</span>
-            <span>sur{" "}la{" "}liste</span>
+            <span>Mon{"\u00a0"}portfolio</span>
             <span style={{ display: "flex" }}>
-              de{" "}la{" "}<span style={{ color: C.carpet }}>v2.</span>
+              passe{"\u00a0"}en{"\u00a0"}<span style={{ color: C.carpet }}>v2.</span>
             </span>
           </div>
 
-          <div style={{ display: "flex", marginTop: 24, fontSize: 29, lineHeight: 1.3, color: C.ink2 }}>
-            Un seul e-mail, le jour de l&apos;ouverture.
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              marginTop: 26,
+              fontSize: 28,
+              lineHeight: 1.32,
+              color: C.ink2,
+            }}
+          >
+            <span style={{ display: "flex" }}>
+              La v1 est en ligne sur{"\u00a0"}<span style={{ color: C.ink }}>{SITE_IDENTITY.v1Label}</span>.
+            </span>
+            <span style={{ marginTop: 6 }}>Pour la v2, je vous préviens</span>
+            <span>le jour où elle ouvre.</span>
           </div>
         </div>
 
@@ -110,7 +122,7 @@ export function Paris({ images }: ShareImageAssets) {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 25, lineHeight: 1.1 }}>{SITE_IDENTITY.name}</span>
             <span style={{ fontSize: 20, lineHeight: 1.25, color: C.ink2 }}>
-              {SITE_IDENTITY.role} · {SITE_IDENTITY.location}
+              Cherche une alternance SISR dès septembre 2027
             </span>
           </div>
         </div>

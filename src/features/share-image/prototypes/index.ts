@@ -22,7 +22,8 @@ export const SHARE_IMAGE_PROTOTYPES: ShareImagePrototype[] = [
     letter: "D",
     name: "Plan ciné",
     family: "photo",
-    pitch: "Ton portrait au bokeh doré sort de la nuit à droite, le titre crème à gauche. Sombre, chaud, il ressort dans un fil clair.",
+    pitch:
+      "Ton portrait au bokeh doré sort de la nuit à droite, le titre crème à gauche. Texte : l'annonce, à la première personne (« Mon nouveau portfolio se prépare. »).",
     render: PlanCine,
   },
   {
@@ -30,7 +31,8 @@ export const SHARE_IMAGE_PROTOTYPES: ShareImagePrototype[] = [
     letter: "E",
     name: "Couverture",
     family: "photo",
-    pitch: "Une couverture de magazine : aplat orange, « v2 » géant derrière toi détouré, gros titre « Liste d'invités ».",
+    pitch:
+      "Une couverture de magazine : aplat orange, « v2 » géant derrière toi détouré. Texte : une question au lecteur (« Vous êtes sur la liste ? »).",
     render: Couverture,
   },
   {
@@ -38,7 +40,8 @@ export const SHARE_IMAGE_PROTOTYPES: ShareImagePrototype[] = [
     letter: "F",
     name: "Paris",
     family: "photo",
-    pitch: "Mise en page éditoriale : ta photo de rue à Paris pleine hauteur, un talon orange, le titre sur fond crème.",
+    pitch:
+      "Mise en page éditoriale : ta photo de rue à Paris, un talon orange, le titre sur fond crème. Texte : pour les recruteurs (v1 en ligne, alternance dès septembre 2027).",
     render: Paris,
   },
   {

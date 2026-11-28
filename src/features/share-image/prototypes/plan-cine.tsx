@@ -82,35 +82,20 @@ export function PlanCine({ images }: ShareImageAssets) {
           <div
             style={{
               display: "flex",
-              fontSize: 21,
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              color: C.carpetHi,
-            }}
-          >
-            Portfolio v2 · Liste d&apos;invités
-          </div>
-
-          <div
-            style={{
-              display: "flex",
               flexDirection: "column",
-              marginTop: 26,
               fontFamily: "Caprasimo",
-              fontSize: 90,
-              lineHeight: 0.96,
+              fontSize: 96,
+              lineHeight: 0.95,
               letterSpacing: "-0.02em",
             }}
           >
-            <span>Votre{" "}nom</span>
-            <span>sur{" "}la{" "}liste</span>
-            <span style={{ display: "flex" }}>
-              de{" "}la{" "}<span style={{ color: C.carpetHi }}>v2.</span>
-            </span>
+            <span>Mon{"\u00a0"}nouveau</span>
+            <span>portfolio</span>
+            <span style={{ color: C.carpetHi }}>se{"\u00a0"}prépare.</span>
           </div>
 
-          <div style={{ display: "flex", marginTop: 26, fontSize: 29, lineHeight: 1.3, color: C.nightSoft }}>
-            Un seul e-mail, le jour de l&apos;ouverture.
+          <div style={{ display: "flex", marginTop: 30, fontSize: 29, lineHeight: 1.32, color: C.nightSoft }}>
+            Laissez votre adresse{"\u00a0"}: je vous écris une seule fois, le jour où il ouvre.
           </div>
         </div>
 
@@ -119,7 +104,7 @@ export function PlanCine({ images }: ShareImageAssets) {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 25, lineHeight: 1.1 }}>{SITE_IDENTITY.name}</span>
             <span style={{ fontSize: 20, lineHeight: 1.25, color: C.nightSoft }}>
-              {SITE_IDENTITY.role} · {SITE_IDENTITY.location}
+              {SITE_IDENTITY.role} à {SITE_IDENTITY.location}
             </span>
           </div>
         </div>

@@ -3,7 +3,7 @@ import { SHARE_PALETTE as C, type ShareImageAssets } from "../share-image-assets
 import { Glow } from "../share-image-glow";
 
 // Prototype E « Couverture » : une une de magazine. Aplat orange, « v2 » géant
-// derrière Yanis détouré, gros titre à gauche.
+// derrière Yanis détouré, et une question au lecteur en gros titre.
 
 const CUTOUT = { width: 530, height: 714, left: 670, top: 34 };
 
@@ -76,26 +76,25 @@ export function Couverture({ images }: ShareImageAssets) {
               display: "flex",
               flexDirection: "column",
               fontFamily: "Caprasimo",
-              fontSize: 138,
-              lineHeight: 0.88,
+              fontSize: 104,
+              lineHeight: 0.92,
               letterSpacing: "-0.03em",
             }}
           >
-            <span>Liste</span>
-            <span>d&apos;invités</span>
+            <span>Vous{"\u00a0"}êtes</span>
+            <span>sur{"\u00a0"}la{"\u00a0"}liste{"\u00a0"}?</span>
           </div>
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
-              marginTop: 26,
+              marginTop: 28,
+              width: 560,
               fontSize: 31,
-              lineHeight: 1.25,
+              lineHeight: 1.28,
               color: "#3a2214",
             }}
           >
-            <span>Je prépare la v2 de mon portfolio.</span>
-            <span>Un seul e-mail, le jour de l&apos;ouverture.</span>
+            J&apos;envoie une seule invitation, le jour où mon nouveau portfolio ouvre.
           </div>
         </div>
 
@@ -104,7 +103,7 @@ export function Couverture({ images }: ShareImageAssets) {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 27, lineHeight: 1.1 }}>{SITE_IDENTITY.name}</span>
             <span style={{ fontSize: 21, lineHeight: 1.25, color: "#3a2214" }}>
-              {SITE_IDENTITY.role} · {SITE_IDENTITY.location}
+              {SITE_IDENTITY.role} à {SITE_IDENTITY.location}
             </span>
           </div>
         </div>
