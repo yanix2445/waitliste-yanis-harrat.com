@@ -1,6 +1,7 @@
 import type { JSX } from "react";
 import type { ShareImageAssets } from "../share-image-assets";
 import { AfficheOrange } from "./affiche-orange";
+import { PlanCine } from "./plan-cine";
 import { PorteEntrouverte } from "./porte-entrouverte";
 import { TapisOrange } from "./tapis-orange";
 
@@ -14,6 +15,14 @@ export type ShareImagePrototype = {
 };
 
 export const SHARE_IMAGE_PROTOTYPES: ShareImagePrototype[] = [
+  {
+    id: "plan-cine",
+    letter: "D",
+    name: "Plan ciné",
+    family: "photo",
+    pitch: "Ton portrait au bokeh doré sort de la nuit à droite, le titre crème à gauche. Sombre, chaud, il ressort dans un fil clair.",
+    render: PlanCine,
+  },
   {
     id: "tapis-orange",
     letter: "A",
