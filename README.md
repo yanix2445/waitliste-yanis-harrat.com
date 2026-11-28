@@ -247,7 +247,7 @@ pnpm dev                     # http://localhost:3500
 | `/robots.txt` | Règles d'exploration et référence au sitemap |
 | `/sitemap.xml` | Sitemap XML canonique avec image Open Graph |
 | `/manifest.webmanifest` | Manifeste Web App |
-| `/opengraph-image`, `/twitter-image` | Le ticket en carte sociale 1200×630, généré à la compilation |
+| `/opengraph-image`, `/twitter-image` | L'image de partage « Paris » 1200×630 (photo de rue, JPEG d'environ 90 Ko), générée à la compilation |
 | `/llms.txt`, `/llms-full.txt` | Contexte Markdown lisible par les moteurs et agents IA |
 | `/icon.png`, `/apple-icon.png` | Icônes du site |
 
